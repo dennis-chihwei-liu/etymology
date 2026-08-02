@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etymology Explorer — Dennis's Root & Word Notes</title>
+<style>
+:root{
+--bg:#f4efe4;--bg2:#ece2cc;--card:#fffdf7;--ink:#2b2620;--sub:#8a8071;--line:#e4dac5;
+--accent:#9a5b2e;--accent2:#274060;
+--n-bg:#fbf0c4;--n-bd:#d9b514;--n-tx:#77630a;
+--v-bg:#fbdfd8;--v-bd:#dd6f5c;--v-tx:#9c3223;
+--a-bg:#e0f2cd;--a-bd:#7ab55c;--a-tx:#32661d;
+--adv-bg:#e9def6;--adv-bd:#a184d4;--adv-tx:#5b3f9e;
+--latin:#b3762f;--greek:#3f6f9f;--french:#a55670;--other:#7c8a74;
+--shadow:0 1px 3px rgba(60,45,20,.08),0 8px 20px -10px rgba(60,45,20,.18);
+}
+html[data-mode="dark"]{
+--bg:#15171c;--bg2:#0e1013;--card:#1e2127;--ink:#e9e6dd;--sub:#98948a;--line:#2d313a;
+--accent:#d99a62;--accent2:#8fb7e8;
+--n-bg:#37300f;--n-bd:#a8901d;--n-tx:#e5c95a;
+--v-bg:#40211c;--v-bd:#b45a4a;--v-tx:#ff9d8d;
+--a-bg:#20331a;--a-bd:#5d9440;--a-tx:#a4dd85;
+--adv-bg:#2a2140;--adv-bd:#7a5fc0;--adv-tx:#c9b3f5;
+--latin:#d99a62;--greek:#7fa9d8;--french:#d38aa5;--other:#95a58c;
+--shadow:0 1px 3px rgba(0,0,0,.4),0 10px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:radial-gradient(1100px 480px at 12% -8%,var(--bg2),transparent 60%),
+radial-gradient(900px 420px at 105% 0%,var(--bg2),transparent 55%),var(--bg);
+background-attachment:fixed;color:var(--ink);font-size:15px;line-height:1.5;transition:color .25s}
+header{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 20px 11px}
+.masthead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.mark{font-family:Georgia,serif;font-size:20px;line-height:1;color:var(--card);background:linear-gradient(135deg,var(--latin),var(--accent));
+border-radius:9px;padding:6px 9px;align-self:center;box-shadow:var(--shadow)}
+h1{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:21px;margin:0;letter-spacing:.01em}
+h1 small{font-weight:400;font-family:inherit;font-style:italic;color:var(--sub);font-size:13px;margin-left:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 230px;min-width:180px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;
+background:var(--card);color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+#q:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5.5px 13px;
+font-size:13px;cursor:pointer;user-select:none;transition:transform .12s,border-color .15s,background .15s}
+.chip:hover{transform:translateY(-1px);border-color:var(--accent)}
+.chip.on{border-color:var(--accent);color:var(--accent);font-weight:600;background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.chip.n.on{background:var(--n-bg);border-color:var(--n-bd);color:var(--n-tx)}
+.chip.v.on{background:var(--v-bg);border-color:var(--v-bd);color:var(--v-tx)}
+.chip.a.on{background:var(--a-bg);border-color:var(--a-bd);color:var(--a-tx)}
+.chip.lng{border-style:dashed}
+.chip.lat.on{border-color:var(--latin);color:var(--latin);border-style:solid;background:color-mix(in srgb,var(--latin) 12%,var(--card))}
+.chip.grk.on{border-color:var(--greek);color:var(--greek);border-style:solid;background:color-mix(in srgb,var(--greek) 12%,var(--card))}
+.chip.fre.on{border-color:var(--french);color:var(--french);border-style:solid;background:color-mix(in srgb,var(--french) 12%,var(--card))}
+.chip.oth.on{border-color:var(--other);color:var(--other);border-style:solid;background:color-mix(in srgb,var(--other) 12%,var(--card))}
+select,button.btn{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);
+font-size:13px;cursor:pointer;transition:transform .12s,border-color .15s}
+select:hover,button.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+button.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+#stats{color:var(--sub);font-size:12.5px;margin-left:auto;font-variant-numeric:tabular-nums}
+main{max-width:1220px;margin:0 auto;padding:18px}
+.theme-h{display:flex;align-items:center;gap:10px;margin:34px 4px 14px;font-family:Georgia,serif;font-size:17.5px;letter-spacing:.02em}
+.theme-h .ico{font-size:17px;filter:saturate(.9)}
+.theme-h .cnt{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:11px;color:var(--sub);
+border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--card)}
+.theme-h::after{content:"";flex:1;height:1px;background:linear-gradient(to right,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--other);border-radius:14px;
+padding:14px 16px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px)}
+.card.lang-latin{border-left-color:var(--latin)}
+.card.lang-greek{border-left-color:var(--greek)}
+.card.lang-french{border-left-color:var(--french)}
+.card h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:18px;letter-spacing:.01em}
+.card .lang{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+border-radius:5px;padding:2px 7px;margin-left:8px;vertical-align:2px;border:1px solid currentColor;opacity:.95}
+.card.lang-latin .lang{color:var(--latin)}
+.card.lang-greek .lang{color:var(--greek)}
+.card.lang-french .lang{color:var(--french)}
+.card.lang-other .lang{color:var(--other)}
+.card .mean{color:var(--sub);font-style:italic;font-family:Georgia,serif;font-size:14px;margin:3px 0 10px}
+.wrow{display:flex;gap:9px;align-items:baseline;padding:4.5px 4px;border-top:1px dashed var(--line);cursor:pointer;border-radius:7px}
+.wrow:first-of-type{border-top:none}
+.wrow:hover{background:rgba(128,106,60,.07)}
+html[data-mode="dark"] .wrow:hover{background:rgba(255,255,255,.045)}
+.w{flex:0 0 auto;font-weight:600;font-size:13.5px;padding:1.5px 9px;border-radius:7px;border:1px solid}
+.w.n{background:var(--n-bg);border-color:var(--n-bd);color:var(--n-tx)}
+.w.v{background:var(--v-bg);border-color:var(--v-bd);color:var(--v-tx)}
+.w.adj{background:var(--a-bg);border-color:var(--a-bd);color:var(--a-tx)}
+.w.adv{background:var(--adv-bg);border-color:var(--adv-bd);color:var(--adv-tx)}
+.def{color:var(--ink);opacity:.85;font-size:13px;flex:1}
+.def .form{color:var(--sub);font-size:12px}
+.ex{display:block;font-family:Georgia,serif;font-style:italic;color:var(--sub);font-size:12.5px;margin-top:3px;line-height:1.45}
+.spk2{cursor:pointer;font-style:normal;font-size:10.5px;color:var(--sub);opacity:.8;border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.spk2:hover{color:var(--accent);border-color:var(--accent);opacity:1}
+.qex{margin-top:12px;font-family:Georgia,serif;font-style:italic;opacity:.85;font-size:15px}
+.spk{margin-left:auto;flex:0 0 auto;cursor:pointer;color:var(--sub);opacity:.75;font-size:13px;line-height:1;transition:transform .12s}
+.spk:hover{color:var(--accent);opacity:1;transform:scale(1.15)}
+.star{margin-left:6px;color:var(--line);font-size:14px;flex:0 0 auto;transition:color .15s}
+.star:hover{color:#e8a812}
+.star.on{color:#e8a812;animation:pop .25s ease}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.hidden-def .def{filter:blur(5px);transition:filter .15s}
+.hidden-def .wrow.revealed .def{filter:none}
+.hl{background:#ffe089;color:#4a3b00;border-radius:3px;padding:0 1px}
+html[data-mode="dark"] .hl{background:#7a6414;color:#ffe9a8}
+#quiz{max-width:660px;margin:34px auto;padding:0 16px;display:none}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:42px 30px 24px;text-align:center;
+box-shadow:var(--shadow);position:relative;overflow:hidden}
+.qcard::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;
+background:linear-gradient(90deg,var(--n-bd),var(--v-bd),var(--a-bd),var(--adv-bd))}
+.qword{font-family:Georgia,"Times New Roman",serif;font-size:42px;font-weight:700;margin:8px 0 16px;letter-spacing:.01em}
+.qmeta{min-height:96px;color:var(--ink);opacity:.9;font-size:16px}
+.qmeta.shown{animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:.9;transform:none}}
+.qmeta .root{color:var(--accent);font-weight:600;font-family:Georgia,serif}
+.qbtns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.qprog{color:var(--sub);font-size:12.5px;margin-top:14px}
+.qbarWrap{height:5px;background:var(--line);border-radius:99px;margin-top:12px;overflow:hidden}
+.qbar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--latin));border-radius:99px;transition:width .3s}
+footer{max-width:1220px;margin:34px auto;padding:0 18px 46px;color:var(--sub);font-size:12.5px}
+footer .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow)}
+footer p{margin:8px 0}
+kbd{background:var(--line);color:var(--ink);border-radius:4px;padding:0 6px;font-size:12px}
+.legend{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.legend .w{font-weight:500;font-size:11.5px;cursor:default}
+::selection{background:color-mix(in srgb,var(--accent) 25%,transparent)}
+@media (max-width:640px){.qword{font-size:32px}h1{font-size:18px}}
+@media print{header .bar,#quiz,.spk,.star{display:none}body{background:#fff}.grid{grid-template-columns:1fr 1fr}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="masthead">
+<span class="mark">Ω</span>
+<h1>Etymology Explorer <small id="subtitle">Latin &amp; Greek roots from Dennis's mind maps</small></h1>
+</div>
+<div class="bar">
+<input id="q" type="search" placeholder="Search word, root, or meaning…  ( / to focus)">
+<span class="chip pos n" data-pos="n">noun</span>
+<span class="chip pos v" data-pos="v">verb</span>
+<span class="chip pos a" data-pos="adj">adjective</span>
+<span class="chip lng lat" data-lang="Latin">Latin</span>
+<span class="chip lng grk" data-lang="Greek">Greek</span>
+<span class="chip lng fre" data-lang="French">French</span>
+<span class="chip lng oth" data-lang="other">Other</span>
+<select id="theme"><option value="">All themes</option></select>
+<span class="chip" id="hideDefs">Hide meanings</span>
+<span class="chip" id="starOnly">★ Starred only</span>
+<span class="chip" id="modeBtn">🌙 Dark</span>
+<button class="btn primary" id="quizBtn">Quiz me</button>
+<span id="stats"></span>
+</div>
+</header>
+<main id="browse"></main>
+<section id="quiz">
+<div class="qcard">
+<div style="color:var(--sub);font-size:12.5px">What does this word mean?</div>
+<div class="qword" id="qWord"></div>
+<div class="qmeta" id="qMeta"></div>
+<div class="qbtns">
+<button class="btn" id="qSay">🔊 Word</button>
+<button class="btn" id="qSayEx">🔊 Sentence</button>
+<button class="btn" id="qReveal">Reveal</button>
+<button class="btn" id="qStar">★ Mark tricky</button>
+<button class="btn primary" id="qNext">Next →</button>
+<button class="btn" id="qExit">Exit quiz</button>
+</div>
+<label style="display:inline-flex;gap:5px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--sub);cursor:pointer">
+<input type="checkbox" id="qAuto"> say each word automatically</label>
+<div class="qprog" id="qProg"></div>
+<div class="qbarWrap"><div class="qbar" id="qBar"></div></div>
+</div>
+</section>
+<footer id="foot"></footer>
+<script>
+// w: [word, pos, definition, formation]  pos: n=noun v=verb adj adv
+const DATA=[
+{r:"specto, spic",l:"Latin",m:"to look, to watch",t:"Seeing",w:[
+["inspect","v","look at carefully","in- into"],
+["introspect","v","examine your own thoughts","intro- within"],
+["introspection","n","self-examination of the mind"],
+["introspective","adj","given to looking inward"],
+["prospect","n","outlook; something looked forward to","pro- ahead"],
+["prospective","adj","expected in the future"],
+["retrospect","n","a look back at the past","retro- backward"],
+["circumspect","adj","cautious, looking all around first","circum- around"],
+["circumspection","n","watchful caution"],
+["spectacle","n","striking public display"],
+["spectacles","n","eyeglasses"],
+["spectacular","adj","dramatic to behold"],
+["spectator","n","onlooker at an event"],
+["conspicuous","adj","impossible not to see","con- intensive"],
+["perspicuous","adj","(of language) crystal clear","per- through"],
+["perspicuity","n","clearness of expression"],
+["perspicacious","adj","keen-minded, sharply perceptive"],
+["perspicacity","n","keenness of judgment"],
+["specious","adj","looks right but is false"],
+["speciousness","n","deceptive plausibility"]]},
+{r:"oculus",l:"Latin",m:"eye",t:"Seeing",w:[
+["ocular","adj","of the eye"],
+["oculist","n","eye doctor (older term)"],
+["binoculars","n","two-eyed field glasses","bi- two"],
+["monocle","n","single eyeglass","monos one"],
+["inoculate","v","implant a vaccine (orig. graft a bud-eye)","(map: innoculate)"]]},
+{r:"ophthalmos",l:"Greek",m:"eye",t:"Seeing",w:[
+["ophthalmology","n","medical study of the eye","logos study"],
+["ophthalmological","adj","of eye medicine"],
+["ophthalmologist","n","physician for eye disease"]]},
+{r:"opsis, optikos",l:"Greek",m:"sight, vision",t:"Seeing",w:[
+["optometrist","n","one who measures vision","metron measure"],
+["optometry","n","vision-measuring profession"],
+["optometric","adj","of optometry"],
+["optician","n","maker/seller of glasses"],
+["optics","n","science of light"],
+["optical","adj","of vision or light"]]},
+{r:"credo",l:"Latin",m:"to believe",t:"Knowing & Believing",w:[
+["credence","n","belief, acceptance as true"],
+["credentials","n","documents earning belief"],
+["creed","n","formal statement of belief"],
+["credo","n","personal code of belief"],
+["credible","adj","believable"],
+["credibility","n","believability"],
+["incredible","adj","unbelievable"],
+["incredibility","n","unbelievability"],
+["credulous","adj","believing too easily"],
+["credulity","n","gullible readiness to believe"],
+["incredulous","adj","refusing to believe, skeptical"],
+["incredulity","n","disbelief"],
+["gullible","adj","easily tricked (related)"],
+["gullibility","n","easiness to fool"],
+["naïve","adj","innocently trusting (related)"],
+["naïveté","n","unworldly innocence"],
+["ingenuous","adj","frank, artless, open"],
+["ingenuousness","n","innocent frankness"],
+["disingenuous","adj","falsely candid, sly","dis- not"],
+["disingenuousness","n","pretended innocence"]]},
+{r:"gnostos, gnosis",l:"Greek",m:"known; knowledge",t:"Knowing & Believing",w:[
+["agnostic","n/adj","one who says God is unknowable","a- not"],
+["agnosticism","n","doctrine that ultimate truth is unknowable"],
+["diagnose","v","identify a disease","dia- through"],
+["diagnosis","n","identification of illness"],
+["diagnostic","adj","serving to diagnose"],
+["diagnostician","n","expert at diagnosis"],
+["prognosis","n","forecast of an illness's course","pro- before"],
+["prognosticate","v","predict from signs"],
+["prognostication","n","a prediction"]]},
+{r:"scio",l:"Latin",m:"to know",t:"Knowing & Believing",w:[
+["science","n","organized knowledge"],
+["conscience","n","inner moral knowledge","con- with"],
+["conscious","adj","aware"],
+["consciousness","n","awareness"],
+["nescient","adj","ignorant, unknowing","ne- not"],
+["nescience","n","ignorance"],
+["prescient","adj","knowing beforehand","pre- before"],
+["prescience","n","foreknowledge"],
+["unconscionable","adj","beyond conscience, outrageous","un- not"],
+["unconscionability","n","utter unscrupulousness"]]},
+{r:"notus",l:"Latin",m:"known",t:"Knowing & Believing",w:[
+["noted","adj","famous"],
+["notorious","adj","famous for something bad"],
+["notoriety","n","ill fame"]]},
+{r:"theos",l:"Greek",m:"god",t:"Knowing & Believing",w:[
+["monotheism","n","belief in one god","monos one"],
+["monotheist","n","believer in one god"],
+["monotheistic","adj","of one-god belief"],
+["atheism","n","denial of god's existence","a- without"],
+["atheist","n","denier of god"],
+["atheistic","adj","of atheism"],
+["polytheism","n","belief in many gods","polys many"],
+["polytheist","n","believer in many gods"],
+["polytheistic","adj","of many-god belief"],
+["theology","n","study of god and religion","logos study"],
+["theologian","n","scholar of religion"],
+["theological","adj","of theology"]]},
+{r:"fides",l:"Latin",m:"faith",t:"Knowing & Believing",w:[
+["fidelity","n","faithfulness"],
+["infidelity","n","unfaithfulness"],
+["infidel","n","unbeliever"],
+["bona fide","adj","in good faith, genuine","bonus good"]]},
+{r:"loquor",l:"Latin",m:"to speak",t:"Speaking & Silence",w:[
+["loquacious","adj","talkative"],
+["loquacity","n","talkativeness"],
+["eloquent","adj","movingly expressive","e- out"],
+["eloquence","n","persuasive fluency"],
+["magniloquent","adj","using grand, pompous language","magnus great"],
+["magniloquence","n","high-flown speech"],
+["grandiloquent","adj","pretentiously lofty in speech","grandis grand"],
+["grandiloquence","n","bombastic style"],
+["soliloquy","n","speech to oneself on stage","solus alone"],
+["soliloquist","n","one who soliloquizes"],
+["soliloquise","v","talk to oneself"],
+["ventriloquism","n","belly-voice throwing","venter belly"],
+["ventriloquist","n","voice-throwing performer"],
+["ventriloquistic","adj","of ventriloquism"],
+["ventriloquise","v","throw one's voice"],
+["colloquial","adj","conversational in style","col- together"],
+["colloquialism","n","informal expression"],
+["circumlocution","n","talking around the point","circum- around"],
+["circumlocutory","adj","roundabout in speech"]]},
+{r:"dico, dictus",l:"Latin",m:"to say, to tell",t:"Speaking & Silence",w:[
+["dictate","v","say for another to write; command"],
+["dictator","n","ruler whose word is law"],
+["dictation","n","speaking for transcription"],
+["dictatorial","adj","overbearingly bossy","(map: dictatirial)"],
+["contradict","v","say the opposite","contra- against"],
+["predict","v","say beforehand","pre- before"],
+["addiction","n","being given over to a habit","ad- to"]]},
+{r:"vox, vocis",l:"Latin",m:"voice",t:"Speaking & Silence",w:[
+["vocal","adj","of the voice; outspoken"],
+["vocalise","v","give voice to"],
+["vocalist","n","singer"],
+["vociferous","adj","loudly insistent","fero to carry"],
+["vociferousness","n","clamorous loudness"],
+["vociferate","v","shout vehemently"],
+["vociferation","n","loud outcry"]]},
+{r:"taceo",l:"Latin",m:"to be silent",t:"Speaking & Silence",w:[
+["tacit","adj","understood without being said"],
+["tacitness","n","unspoken quality"],
+["taciturn","adj","habitually untalkative"],
+["taciturnity","n","dispositional silence"],
+["reticent","adj","reluctant to speak up","re- back"],
+["reticence","n","restraint in speech"]]},
+{r:"Laconia",l:"Greek",m:"Sparta (land of terse men)",t:"Speaking & Silence",w:[
+["laconic","adj","saying much in few words"],
+["laconicity","n","terseness"],
+["laconism","n","a pithy saying"],
+["laconicism","n","brevity of speech"]]},
+{r:"garrio",l:"Latin",m:"to chatter",t:"Speaking & Silence",w:[
+["garrulous","adj","ramblingly talkative"],
+["garrulity","n","rambling chattiness"]]},
+{r:"strepo",l:"Latin",m:"to make noise",t:"Speaking & Silence",w:[
+["obstreperous","adj","noisy and unruly","ob- against"]]},
+{r:"nego",l:"Latin",m:"to deny",t:"Speaking & Silence",w:[
+["negate","v","deny; make ineffective"],
+["negation","n","a denial"],
+["negative","adj","expressing no"],
+["negativity","n","habitual no-saying"],
+["abnegate","v","renounce, give up","ab- away"],
+["self-abnegating","adj","self-denying"]]},
+{r:"cogo",l:"Latin",m:"to drive together, compel",t:"Speaking & Silence",w:[
+["cogent","adj","compelling, convincing"],
+["cogency","n","persuasive force"]]},
+{r:"phone",l:"Greek",m:"sound, voice",t:"Speaking & Silence",w:[
+["cacophonous","adj","harsh-sounding","kakos bad"],
+["saxophone","n","Adolphe Sax's horn"],
+["xylophone","n","wood-sound instrument","xylon wood"],
+["phonics","n","sound-based reading method"]]},
+{r:"Eu-",l:"Greek",m:"good, well",t:"Speaking & Silence",w:[
+["euphoria","n","intense feeling of well-being","pherein to bear"],
+["euphoric","adj","elated"],
+["euphemism","n","gentle word for a harsh thing","pheme speech"],
+["euphemistic","adj","softened in wording"],
+["euphony","n","pleasing sound","phone sound"],
+["euphonious","adj","sweet-sounding"],
+["euphonic","adj","of pleasant sound"],
+["eulogy","n","speech of high praise","logos word"],
+["eulogistic","adj","full of praise"],
+["eulogise","v","praise formally"],
+["eulogist","n","deliverer of a eulogy"],
+["euthanasia","n","mercy killing, a good death","thanatos death"]]},
+{r:"persiflage (Fr.)",l:"French",m:"light banter",t:"Speaking & Silence",w:[
+["persiflage","n","frivolous teasing talk"],
+["badinage","n","playful repartee","(map: bandinage)"]]},
+{r:"verbum",l:"Latin",m:"word",t:"Words & Writing",w:[
+["verb","n","action word"],
+["verbal","adj","in words"],
+["verbatim","adv","word for word"],
+["verbiage","n","excess of words"],
+["verbose","adj","wordy"],
+["verbosity","n","long-windedness"]]},
+{r:"graphein",l:"Greek",m:"to write",t:"Words & Writing",w:[
+["graphology","n","handwriting analysis","logos study"],
+["graphological","adj","of graphology"],
+["graphologist","n","handwriting analyst"],
+["calligraphy","n","beautiful handwriting","kallos beauty"],
+["calligrapher","n","artist of lettering"],
+["calligraphic","adj","of fine lettering"],
+["cacography","n","bad handwriting or spelling","kakos bad"],
+["cacographer","n","poor handwriter"],
+["cacographic","adj","badly written"],
+["chirography","n","handwriting","cheir hand"],
+["chirographer","n","penman"],
+["chirographic","adj","of handwriting"],
+["photograph","n","light-writing, a picture","photos light"],
+["phonograph","n","sound-writer, record player","phone sound"],
+["telegraph","n","far-writer","tele far"],
+["cardiograph","n","heart-tracing instrument","kardia heart"],
+["biography","n","written life story","bios life"]]},
+{r:"scribo, scriptus",l:"Latin",m:"to write",t:"Words & Writing",w:[
+["describe","v","write down, portray","de- down"],
+["description","n","verbal portrait"],
+["proscribe","v","forbid, outlaw","pro- publicly"],
+["proscription","n","official ban"],
+["subscribe","v","sign underneath; agree to receive","sub- under"],
+["inscribe","v","write in or on","in- in"],
+["manuscript","n","hand-written document","manus hand"],
+["postscript","n","note written after","post- after"]]},
+{r:"onyma",l:"Greek",m:"name",t:"Words & Writing",w:[
+["synonym","n","same-meaning word","syn- same"],
+["synonymous","adj","alike in meaning"],
+["antonym","n","opposite-meaning word","anti- opposite"],
+["antonymous","adj","opposite in meaning"],
+["homonym","n","same-name word","homos same"],
+["homonymous","adj","identically named"],
+["homophone","n","same-sound word","phone sound"],
+["homophonous","adj","sounding alike"]]},
+{r:"platys",l:"Greek",m:"flat, broad",t:"Words & Writing",w:[
+["platitude","n","flat, stale remark"],
+["platitudinous","adj","full of clichés"],
+["cliché","n","worn-out expression (related)"],
+["bromide","n","dull commonplace saying (related)"],
+["bromidic","adj","tediously unoriginal"]]},
+{r:"moros",l:"Greek",m:"foolish",t:"Words & Writing",w:[
+["sophomore","n","wise fool, second-year student","sophos wise"],
+["sophomoric","adj","overconfidently immature"]]},
+{r:"animus",l:"Latin",m:"mind, spirit",t:"Feelings & Mind",w:[
+["magnanimous","adj","generously big-souled","magnus great"],
+["magnanimity","n","noble generosity"],
+["pusillanimous","adj","contemptibly cowardly","pusillus tiny"],
+["pusillanimity","n","small-souled timidity"],
+["unanimous","adj","of one mind","unus one"],
+["unanimity","n","complete agreement"],
+["equanimity","n","even-tempered calm","aequus equal"],
+["animosity","n","active hostility"],
+["animus","n","driving spirit; ill will"]]},
+{r:"psyche",l:"Greek",m:"mind, soul",t:"Feelings & Mind",w:[
+["psyche","n","the human mind or soul"],
+["psychic","n/adj","sensitive to the supernatural"],
+["psychosomatic","adj","bodily illness from the mind","soma body"],
+["psychopath","n","person of diseased conscience","pathos suffering"],
+["psychopathic","adj","morally deranged"],
+["psychopathy","n","personality disorder of no conscience"],
+["psychosis","n","break with reality","-osis condition"],
+["psychotic","n/adj","suffering psychosis"],
+["psychiatrist","n","doctor of the mind","iatreia healing"],
+["psychiatry","n","medical treatment of mind"],
+["psychiatric","adj","of psychiatry"],
+["psychology","n","science of the mind","logos study"],
+["psychologist","n","scientist of behavior"],
+["psychological","adj","of the mind"],
+["psychoanalysis","n","Freud's talking cure"],
+["psychoanalyst","n","practitioner of analysis"],
+["psychoanalytic","adj","of psychoanalysis"],
+["psychogenic","adj","originating in the mind","genesis origin"],
+["psychotherapy","n","healing of the mind by talk"],
+["psychotherapist","n","talk-therapy practitioner"],
+["psychotherapeutic","adj","of psychotherapy"]]},
+{r:"pathos",l:"Greek",m:"suffering, feeling",t:"Feelings & Mind",w:[
+["pathetic","adj","arousing pity"],
+["pathology","n","study of disease","logos study"],
+["pathological","adj","diseased; compulsive"],
+["pathologist","n","disease specialist"],
+["sympathy","n","feeling with another","sym- with"],
+["sympathise","v","share another's sorrow"],
+["sympathetic","adj","compassionate"],
+["empathy","n","feeling into another's place","em- in"],
+["empathise","v","identify with another's feelings","(map: empahise)"],
+["empathetic","adj","sharing feelings deeply"],
+["empathic","adj","of empathy"],
+["telepathy","n","feeling across distance","tele far"],
+["telepathic","adj","mind-reading"],
+["antipathy","n","settled dislike","anti- against"],
+["antipathetic","adj","instinctively opposed"],
+["apathy","n","absence of feeling","a- without"],
+["apathetic","adj","indifferent, unmoved"]]},
+{r:"ego",l:"Latin",m:"I, self",t:"Feelings & Mind",w:[
+["egoist","n","believer that self-interest rules"],
+["egotist","n","conceited self-talker"],
+["egocentric","n/adj","self-centered (person)","centrum center"],
+["egomaniac","n","morbidly self-obsessed person","mania madness"],
+["egomaniacal","adj","wildly self-obsessed"],
+["alter ego","n","one's other self","alter other"]]},
+{r:"miser",l:"Latin",m:"wretched",t:"Feelings & Mind",w:[
+["miser","n","hoarder who lives poorly to save"],
+["miserly","adj","stingy"],
+["misery","n","great wretchedness"],
+["miserable","adj","utterly unhappy"],
+["commiserate","v","express sympathy with","con- with"],
+["commiseration","n","shared pity"]]},
+{r:"doleo",l:"Latin",m:"to grieve",t:"Feelings & Mind",w:[
+["dolor","n","sorrow"],
+["dolorous","adj","mournful"],
+["doleful","adj","sad, dreary"],
+["condole","v","grieve with someone","con- with"],
+["condolence","n","expression of sympathy at loss"]]},
+{r:"trepido",l:"Latin",m:"to tremble",t:"Feelings & Mind",w:[
+["trepidation","n","trembling anxiety"],
+["intrepid","adj","fearless","in- not"],
+["intrepidity","n","dauntless courage"]]},
+{r:"stoa",l:"Greek",m:"porch (where Stoics taught)",t:"Feelings & Mind",w:[
+["stoical","adj","uncomplaining under hardship"],
+["stoicism","n","calm endurance of pain"]]},
+{r:"nostos",l:"Greek",m:"a return home",t:"Feelings & Mind",w:[
+["nostalgia","n","aching longing for the past","algos pain"]]},
+{r:"intimus",l:"Latin",m:"innermost",t:"Feelings & Mind",w:[
+["intimate","adj","closest, deeply private"],
+["intimacy","n","close familiarity"],
+["intimate","v","hint, suggest indirectly"],
+["intimation","n","a subtle hint"]]},
+{r:"queror",l:"Latin",m:"to complain",t:"Feelings & Mind",w:[
+["querulous","adj","whiny, fretful"]]},
+{r:"plac",l:"Latin",m:"to please, to calm",t:"Feelings & Mind",w:[
+["placation","n","act of appeasing"],
+["placative","adj","meant to appease"],
+["placatory","adj","peace-making"],
+["placable","adj","easily calmed"],
+["placability","n","readiness to forgive"],
+["implacable","adj","impossible to appease","im- not"],
+["implacability","n","relentless hostility"],
+["placid","adj","serenely calm"],
+["placidity","n","unruffled calm"],
+["complacent","adj","smugly self-satisfied","com- intensive"],
+["complacence","n","self-satisfaction"],
+["complacency","n","smug contentment"]]},
+{r:"titillare",l:"Latin",m:"to tickle",t:"Feelings & Mind",w:[
+["titillate","v","excite pleasantly"],
+["titillation","n","agreeable stimulation"]]},
+{r:"acuo",l:"Latin",m:"to sharpen",t:"Feelings & Mind",w:[
+["acumen","n","mental keenness"],
+["acute","adj","sharp, penetrating; severe"],
+["acuity","n","sharpness of mind or sense"],
+["acuteness","n","keenness"]]},
+{r:"odyne",l:"Greek",m:"pain",t:"Medicine & Doctors",w:[
+["anodyne","n/adj","painkiller; blandly soothing","an- without"]]},
+{r:"derma",l:"Greek",m:"skin",t:"Medicine & Doctors",w:[
+["dermatology","n","medical study of skin","logos study"],
+["dermatological","adj","of skin medicine"],
+["dermatologist","n","skin doctor"],
+["dermatitis","n","skin inflammation","-itis inflammation"],
+["hypodermic","adj/n","under-the-skin (needle)","hypos under"],
+["epidermis","n","outer skin layer","epi- on"],
+["pachyderm","n","thick-skinned animal (elephant)","pachys thick"],
+["taxidermy","n","art of mounting animal skins"],
+["taxidermist","n","preserver of animal skins"]]},
+{r:"obstetrix",l:"Latin",m:"midwife (stands before)",t:"Medicine & Doctors",w:[
+["obstetrician","n","childbirth doctor","-ician expert"],
+["obstetrics","n","medicine of childbirth"],
+["obstetric","adj","of childbirth care"]]},
+{r:"paidos",l:"Greek",m:"child",t:"Medicine & Doctors",w:[
+["pediatrician","n","children's doctor","iatreia healing"],
+["pediatrics","n","children's medicine"],
+["pediatric","adj","of children's medicine"],
+["pedagogue","n","teacher (leader of children)","agogos leader"],
+["pedagogy","n","art of teaching"],
+["pedagogical","adj","of teaching method"],
+["pedodontist","n","children's dentist","odontos tooth"],
+["pedodontia","n","children's dentistry"],
+["pedodontic","adj","of children's dentistry"]]},
+{r:"geras",l:"Greek",m:"old age",t:"Medicine & Doctors",w:[
+["geriatrics","n","medicine of the aged","iatreia healing"],
+["geriatrician","n","doctor for the elderly"],
+["geriatric","adj","of old-age care"]]},
+{r:"geron",l:"Greek",m:"old man",t:"Medicine & Doctors",w:[
+["gerontology","n","study of aging","logos study"],
+["gerontological","adj","of aging research"],
+["gerontologist","n","scientist of aging"]]},
+{r:"iatreia",l:"Greek",m:"healing, medical care",t:"Medicine & Doctors",w:[
+["podiatrist","n","foot doctor","pous foot"],
+["podiatry","n","foot medicine"],
+["podiatric","adj","of foot care"]]},
+{r:"kardia",l:"Greek",m:"heart",t:"Medicine & Doctors",w:[
+["cardiac","adj","of the heart"],
+["cardiology","n","heart medicine","logos study"],
+["cardiological","adj","of heart medicine"],
+["cardiologist","n","heart specialist"],
+["cardialgia","n","heart pain","algos pain"],
+["cardiogram","n","heart tracing","graphein write"],
+["cardiograph","n","instrument tracing heartbeats"]]},
+{r:"neuron",l:"Greek",m:"nerve",t:"Medicine & Doctors",w:[
+["neurology","n","medicine of the nervous system","logos study"],
+["neurologist","n","nerve specialist"],
+["neurological","adj","of the nervous system"],
+["neuralgia","n","nerve pain","algos pain"],
+["neuritis","n","nerve inflammation","-itis inflammation"],
+["neurosis","n","anxiety-driven disorder","-osis condition"],
+["neurotic","n/adj","prone to neurosis"]]},
+{r:"osteon",l:"Greek",m:"bone",t:"Medicine & Doctors",w:[
+["osteopathy","n","bone-manipulation therapy","pathos suffering"],
+["osteopath","n","practitioner of osteopathy"],
+["osteopathic","adj","of osteopathy"]]},
+{r:"odontos",l:"Greek",m:"tooth",t:"Medicine & Doctors",w:[
+["orthodontist","n","teeth-straightening dentist","orthos straight"],
+["orthodontia","n","braces dentistry"],
+["orthodontic","adj","of straightening teeth"],
+["periodontist","n","gum specialist","peri- around"],
+["periodontia","n","gum dentistry"],
+["periodontic","adj","of the gums"],
+["endodontist","n","root-canal specialist","endo- inside"],
+["endodontia","n","inner-tooth dentistry"],
+["endodontic","adj","of root canals"],
+["exodontist","n","tooth-pulling specialist","ex- out (map: exdontist)"],
+["exodontia","n","extraction dentistry"],
+["exodontic","adj","of extraction"],
+["odontalgia","n","toothache","algos pain"]]},
+{r:"orthos",l:"Greek",m:"straight, correct",t:"Medicine & Doctors",w:[
+["orthopedist","n","bone-and-muscle doctor","paidos child"],
+["orthopedics","n","skeletal medicine"],
+["orthopedic","adj","of skeletal correction"]]},
+{r:"tome",l:"Greek",m:"a cutting",t:"Medicine & Doctors",w:[
+["appendectomy","n","cutting out the appendix","ek- out"],
+["tonsillectomy","n","removal of tonsils"],
+["mastectomy","n","removal of a breast"],
+["hysterectomy","n","removal of the uterus"],
+["prostatectomy","n","removal of the prostate"],
+["atom","n","the uncuttable particle","a- not"],
+["atomic","adj","of atoms"],
+["anatomy","n","cutting up to study structure","ana- up"],
+["anatomical","adj","of body structure"],
+["tome","n","one 'cut' of a work; a heavy book"],
+["dichotomy","n","division into two","dicha- in two"],
+["dichotomous","adj","two-branched"],
+["dichotomise","v","split into two"],
+["epitome","n","summary; perfect example","epi- upon"],
+["epitomise","v","be the essence of"],
+["entomology","n","insect study (cut-in bodies)","en- in"],
+["entomological","adj","of insect science"],
+["insect","n","notched, cut-into creature","sectus cut + in-"],
+["vivisection","n","surgery on live animals","vivo live"]]},
+{r:"chondros",l:"Greek",m:"cartilage of the breastbone",t:"Medicine & Doctors",w:[
+["hypochondria","n","imaginary illness (felt under the ribs)","hypos under"],
+["hypochondriac","n","imaginary invalid"],
+["hypochondriacal","adj","morbidly health-anxious"]]},
+{r:"hypos / hyper",l:"Greek",m:"under / over",t:"Medicine & Doctors",w:[
+["hypothyroid","adj","underactive thyroid"],
+["hypotension","n","low blood pressure"],
+["hypotensive","adj","of low blood pressure"],
+["hyperthyroidism","n","overactive thyroid"],
+["hypertension","n","high blood pressure"],
+["hypertensive","adj","of high blood pressure"]]},
+{r:"internus",l:"Latin",m:"inside",t:"Medicine & Doctors",w:[
+["internist","n","internal-medicine specialist"],
+["intern","n","doctor in training"]]},
+{r:"metron",l:"Greek",m:"measure",t:"Medicine & Doctors",w:[
+["thermometer","n","heat measurer","therme heat (map: themometer)"],
+["barometer","n","pressure measurer","baros weight"],
+["barometric","adj","of air pressure"],
+["sphygmomanometer","n","blood-pressure cuff","sphygmos pulse"],
+["metric","adj","of measurement"]]},
+{r:"pedis",l:"Latin",m:"foot",t:"Body",w:[
+["pedal","n","foot lever"],
+["pedestal","n","foot of a statue"],
+["pedestrian","n/adj","walker; dull and ordinary"]]},
+{r:"pous, podos",l:"Greek",m:"foot",t:"Body",w:[
+["octopus","n","eight-footed sea creature","okto eight"],
+["platypus","n","flat-footed mammal","platys flat"],
+["podium","n","speaker's foot-stand"],
+["tripod","n","three-footed stand","tri- three"],
+["chiropodist","n","hand-and-foot doctor","cheir hand"],
+["chiropody","n","foot treatment"]]},
+{r:"cheir",l:"Greek",m:"hand",t:"Body",w:[
+["chiropractor","n","spine-manipulating healer"],
+["chiropractic","n","hands-on spinal therapy"],
+["chiromancy","n","palm reading","mancy divination"],
+["chiromancer","n","palm reader"],
+["chiromantic","adj","of palmistry"]]},
+{r:"venter, ventris",l:"Latin",m:"belly",t:"Body",w:[
+["ventral","adj","of the belly side"],
+["ventricle","n","heart chamber"],
+["ventricular","adj","of heart chambers"]]},
+{r:"dorsum",l:"Latin",m:"back",t:"Body",w:[
+["dorsal","adj","of the back"],
+["endorse","v","sign on the back; approve","en- on"],
+["endorsement","n","backing, approval"]]},
+{r:"auris",l:"Latin",m:"ear",t:"Body",w:[
+["auricle","n","outer ear; ear-like heart chamber"],
+["auricular","adj","of the ear"]]},
+{r:"cilium",l:"Latin",m:"eyelid",t:"Body",w:[
+["supercilious","adj","eyebrow-raised haughty","super- above"]]},
+{r:"caput, capitis",l:"Latin",m:"head",t:"Body",w:[
+["captain","n","head of a group"],
+["capital","n/adj","head city; chief"],
+["decapitate","v","behead","de- off"],
+["decapitation","n","beheading"],
+["recapitulate","v","restate the headings, sum up","re- again"],
+["recapitulation","n","brief summary"],
+["recapitulatory","adj","summarizing"],
+["capitulate","v","surrender (under listed heads/terms)"],
+["capitulation","n","surrender"]]},
+{r:"nervus",l:"Latin",m:"nerve, sinew",t:"Body",w:[
+["enervate","v","drain of nerve, weaken","e- out"],
+["enervation","n","utter weakening"]]},
+{r:"anthropos",l:"Greek",m:"mankind",t:"People & Character",w:[
+["anthropology","n","study of mankind","logos study"],
+["anthropological","adj","of human cultures"],
+["anthropologist","n","scientist of humanity"],
+["anthropocentric","adj","seeing humans as the center","kentron center"],
+["anthropocentrism","n","human-centered outlook"],
+["anthropocentricity","n","human-centeredness"],
+["philanthropy","n","love of mankind, charity","philein love"],
+["philanthropist","n","generous giver"],
+["philanthropic","adj","charitable"]]},
+{r:"demos",l:"Greek",m:"the people",t:"People & Character",w:[
+["demagogue","n","rabble-rousing leader","agogos leader"],
+["demagoguery","n","manipulation of the mob"],
+["demagogic","adj","crowd-inflaming"]]},
+{r:"socius",l:"Latin",m:"companion",t:"People & Character",w:[
+["sociology","n","study of society","logos study"],
+["sociologist","n","scientist of society"],
+["sociological","adj","of society"],
+["asocial","adj","withdrawn from company","a- not"],
+["antisocial","adj","hostile to society","anti- against"]]},
+{r:"urbs",l:"Latin",m:"city",t:"People & Character",w:[
+["urban","adj","of the city"],
+["urbane","adj","citified: polished, suave"],
+["urbanity","n","smooth social polish"],
+["suburb","n","area near the city","sub- near"],
+["suburban","adj","of the suburbs"],
+["suburbia","n","the suburbs collectively"],
+["suburbanite","n","suburb dweller"],
+["exurb","n","area beyond the suburbs","ex- outside"],
+["exurban","adj","of the exurbs"],
+["exurbia","n","the exurbs collectively"],
+["exurbanite","n","exurb dweller"],
+["interurban","adj","between cities","inter- between"],
+["intraurban","adj","within one city","intra- within"]]},
+{r:"rus, ruris",l:"Latin",m:"the country(side)",t:"People & Character",w:[
+["rural","adj","of the countryside"],
+["rustic","adj","countrified, unpolished"],
+["rusticity","n","country plainness"],
+["rusticate","v","go live in the country"],
+["rustication","n","country retreat"]]},
+{r:"dexter",l:"Latin",m:"right hand",t:"People & Character",w:[
+["dexterous","adj","skillful-handed"],
+["dexterity","n","adroit skill"],
+["ambidextrous","adj","two right hands: skilled with both","ambi- both"],
+["adroit","adj","skillfully clever","Fr. droit right"],
+["adroitness","n","deft skill"]]},
+{r:"sinister",l:"Latin",m:"left hand",t:"People & Character",w:[
+["sinister","adj","threatening, evil-boding"],
+["gauche","adj","socially clumsy","Fr. gauche left"],
+["gaucherie","n","awkward tactlessness"]]},
+{r:"asketes",l:"Greek",m:"monk, hermit",t:"People & Character",w:[
+["ascetic","n/adj","practicer of stern self-denial"],
+["asceticism","n","austere self-discipline"]]},
+{r:"Martinet (Fr. general)",l:"French",m:"drillmaster of Louis XIV",t:"People & Character",w:[
+["martinet","n","rigid disciplinarian"],
+["martinetish","adj","drill-sergeant strict"],
+["martinetism","n","harsh insistence on rules"]]},
+{r:"Chauvin (N. Chauvin)",l:"French",m:"fanatic devotee of Napoleon",t:"People & Character",w:[
+["chauvinist","n","blindly superior patriot/sexist"],
+["chauvinistic","adj","aggressively my-side-first"],
+["chauvinism","n","blind group superiority"]]},
+{r:"vir",l:"Latin",m:"man",t:"People & Character",w:[
+["virago","n","loud, domineering woman"],
+["termagant","n","scolding shrew (related)"],
+["harridan","n","bad-tempered old woman (related)"]]},
+{r:"dilettare (It.)",l:"Italian",m:"to delight",t:"People & Character",w:[
+["dilettante","n","dabbler in the arts"],
+["dilettantish","adj","amateurishly superficial"],
+["dilettantism","n","dabbling without mastery"],
+["tyro","n","raw beginner (related)"],
+["virtuoso","n","masterly performer (related)"]]},
+{r:"avunculus",l:"Latin",m:"uncle",t:"People & Character",w:[
+["avuncular","adj","kindly uncle-like"]]},
+{r:"vicarius",l:"Latin",m:"a substitute",t:"People & Character",w:[
+["vicarious","adj","experienced through another"]]},
+{r:"grex, gregis",l:"Latin",m:"flock, herd",t:"People & Character",w:[
+["gregarious","adj","sociable, flock-loving"],
+["gregariousness","n","sociability"],
+["egregious","adj","standing out from the herd — badly","e- out of"],
+["egregiousness","n","flagrant badness"],
+["aggregate","v/n","gather into a total","ag- to"],
+["aggregation","n","collected mass"],
+["congregate","v","flock together","con- together"],
+["congregation","n","assembled flock"],
+["segregate","v","set apart from the herd","se- apart"],
+["segregation","n","enforced separation"]]},
+{r:"eikon",l:"Greek",m:"image",t:"People & Character",w:[
+["iconoclast","n","smasher of images and traditions","klaein to break"],
+["iconoclasm","n","attack on cherished beliefs"],
+["iconoclastic","adj","convention-smashing"]]},
+{r:"pater, patris",l:"Latin",m:"father",t:"Family & Marriage",w:[
+["paternal","adj","fatherly"],
+["paternity","n","fatherhood"],
+["paternalism","n","fatherly over-control"],
+["paternalistic","adj","controlling for your own good"],
+["patron","n","fatherly protector or backer"],
+["patriotic","adj","loving the fatherland"],
+["patrimony","n","inheritance from father","-mony state"],
+["patronymic","n","name from the father","onyma name"],
+["patriarch","n","father-ruler","archein to rule"],
+["patriarchy","n","rule by fathers"],
+["patriarchal","adj","father-ruled"],
+["patricide","n","killing of one's father","cide killing"],
+["patricidal","adj","father-killing"]]},
+{r:"mater, matris",l:"Latin",m:"mother",t:"Family & Marriage",w:[
+["maternal","adj","motherly"],
+["maternity","n","motherhood"],
+["matron","n","dignified married woman"],
+["matronly","adj","staidly motherly"],
+["alma mater","n","nourishing mother: your school"],
+["matrimony","n","marriage","-mony state"],
+["matrimonial","adj","of marriage"],
+["matriarch","n","mother-ruler","archein to rule"],
+["matriarchy","n","rule by mothers"],
+["matricide","n","killing of one's mother","cide killing"],
+["matricidal","adj","mother-killing"]]},
+{r:"frater, fratris",l:"Latin",m:"brother",t:"Family & Marriage",w:[
+["fraternal","adj","brotherly"],
+["fraternity","n","brotherhood"],
+["fraternise","v","mingle as brothers"],
+["fraternisation","n","friendly mixing"],
+["fratricide","n","killing of a brother","cide killing"],
+["fratricidal","adj","brother-killing"]]},
+{r:"soror",l:"Latin",m:"sister",t:"Family & Marriage",w:[
+["sorority","n","sisterhood"],
+["sororicide","n","killing of a sister","cide killing"],
+["sororicidal","adj","sister-killing"]]},
+{r:"uxor",l:"Latin",m:"wife",t:"Family & Marriage",w:[
+["uxorious","adj","doting excessively on one's wife"],
+["uxoriousness","n","wife-worship"],
+["uxorial","adj","of a wife"],
+["uxoricide","n","killing of one's wife","cide killing"],
+["uxoricidal","adj","wife-killing"]]},
+{r:"maritus",l:"Latin",m:"husband",t:"Family & Marriage",w:[
+["marital","adj","of marriage"],
+["premarital","adj","before marriage","pre- before"],
+["extramarital","adj","outside marriage","extra- outside"],
+["mariticide","n","killing of one's husband","cide killing"],
+["mariticidal","adj","husband-killing"]]},
+{r:"rex, regis",l:"Latin",m:"king",t:"Family & Marriage",w:[
+["regal","adj","kingly"],
+["regality","n","royal dignity"],
+["regalia","n","royal trappings"],
+["tyrannosaurus rex","n","the tyrant-lizard king"],
+["regicide","n","killing of a king","cide killing"],
+["regicidal","adj","king-killing"]]},
+{r:"gamos",l:"Greek",m:"marriage",t:"Family & Marriage",w:[
+["monogamy","n","one marriage at a time","monos one"],
+["monogamous","adj","single-partnered"],
+["monogamist","n","practicer of monogamy"],
+["bigamy","n","two simultaneous marriages (crime)","bi- two"],
+["bigamous","adj","doubly married"],
+["bigamist","n","illegal double spouse"],
+["polygamy","n","plural marriage","polys many"],
+["polygamous","adj","plurally married"],
+["polygamist","n","holder of many spouses"],
+["polygyny","n","many wives","gyne woman"],
+["polygynous","adj","multi-wived"],
+["polygynist","n","husband of several wives"],
+["polyandry","n","many husbands","andros man"],
+["polyandrous","adj","multi-husbanded"],
+["polyandrist","n","wife of several husbands"]]},
+{r:"gyne",l:"Greek",m:"woman",t:"Family & Marriage",w:[
+["gynecology","n","medicine of women","logos study"],
+["gynecological","adj","of women's medicine"],
+["gynecologist","n","women's doctor"],
+["androgynous","adj","both male and female in look","andros man"],
+["androgyne","n","person blending both sexes"],
+["androgyny","n","blended maleness-femaleness"],
+["gynandrous","adj","female-male blended"],
+["gynandry","n","woman-man blending"]]},
+{r:"Hermes + Aphrodite",l:"Greek",m:"god + goddess",t:"Family & Marriage",w:[
+["hermaphrodite","n","organism with both sexes"],
+["hermaphroditic","adj","dual-sexed"],
+["hermaphroditism","n","dual-sex condition"]]},
+{r:"philein",l:"Greek",m:"to love",t:"Love, Hate & Flattery",w:[
+["philosophy","n","love of wisdom","sophos wise"],
+["Philadelphia","n","city of brotherly love","adelphos brother"],
+["philharmonic","adj","music-loving","harmonia harmony"],
+["philology","n","love of words and learning","logos word"],
+["philological","adj","of language scholarship"],
+["philander","v","womanize, flirt idly","andros man"],
+["philanderer","n","habitual flirt"],
+["philter","n","love potion","(map: phiter)"],
+["bibliophile","n","lover of books","biblion book"]]},
+{r:"misein",l:"Greek",m:"to hate",t:"Love, Hate & Flattery",w:[
+["misanthrope","n","hater of mankind","anthropos mankind"],
+["misanthropic","adj","people-hating"],
+["misanthropy","n","hatred of humanity"],
+["misogynist","n","hater of women","gyne woman"],
+["misogynous","adj","woman-hating"],
+["misogyny","n","hatred of women"],
+["misandry","n","hatred of men","andros man"],
+["misandrous","adj","man-hating"],
+["misandrist","n","hater of men"],
+["misogamist","n","hater of marriage","gamos marriage"]]},
+{r:"adulari",l:"Latin",m:"to fawn upon",t:"Love, Hate & Flattery",w:[
+["adulate","v","flatter slavishly","(map: adualte)"],
+["adulation","n","excessive worshipful praise"],
+["adulatory","adj","gushingly flattering"]]},
+{r:"sykon",l:"Greek",m:"fig",t:"Love, Hate & Flattery",w:[
+["sycophant","n","servile flatterer (orig. fig-shower)","phanein to show"],
+["sycophancy","n","bootlicking"],
+["sycophantic","adj","fawning"],
+["diaphanous","adj","showing through, sheer","dia- through + phanein"]]},
+{r:"cide (caedo)",l:"Latin",m:"to kill",t:"Death & Killing",w:[
+["suicide","n","killing of oneself","sui self"],
+["suicidal","adj","self-destructive"],
+["homicide","n","killing of a person","homo person"],
+["homicidal","adj","murderous"],
+["manslaughter","n","unlawful killing without intent (related)"],
+["infanticide","n","killing of an infant","infans infant"],
+["infanticidal","adj","infant-killing"],
+["genocide","n","killing of a race or people","genos race"],
+["genocidal","adj","race-exterminating"],
+["parricide","n","killing of a parent or close kin","parens parent"],
+["parricidal","adj","parent-killing"]]},
+{r:"cado",l:"Latin",m:"to fall",t:"Death & Killing",w:[
+["cadaver","n","corpse (the fallen)"],
+["cadaverous","adj","corpse-like, gaunt"],
+["decadent","adj","fallen into decline, self-indulgent","de- down"],
+["decadence","n","moral decay"]]},
+{r:"mania",l:"Greek",m:"madness",t:"Mania & Phobia",w:[
+["monomania","n","obsession with one thing","monos one"],
+["monomaniac","n","one-track obsessive"],
+["monomaniacal","adj","single-obsession mad"],
+["dipsomania","n","uncontrollable craving for drink","dipsa thirst"],
+["dipsomaniac","n","compulsive drinker"],
+["dipsomaniacal","adj","drink-crazed"],
+["kleptomania","n","compulsion to steal","kleptes thief"],
+["kleptomaniac","n","compulsive thief"],
+["kleptomaniacal","adj","theft-compelled"],
+["pyromania","n","compulsion to set fires","pyros fire"],
+["pyromaniac","n","compulsive fire-setter"],
+["pyromaniacal","adj","fire-mad"],
+["megalomania","n","delusions of grandeur","megas great"],
+["megalomaniac","n","power-mad person"],
+["megalomaniacal","adj","grandiosity-deluded"],
+["nymphomania","n","female sexual compulsion","nymphe bride"],
+["nymphomaniac","n","woman so compelled"],
+["nymphomaniacal","adj","of nymphomania"],
+["andromania","n","madness for men","andros man"],
+["andromaniac","n","one so obsessed"],
+["andromaniacal","adj","man-crazed"],
+["satyromania","n","male sexual compulsion","satyros satyr"],
+["satyromaniac","n","man so compelled"],
+["satyromaniacal","adj","of satyromania"],
+["satyriasis","n","male hypersexuality"]]},
+{r:"phobia",l:"Greek",m:"fear",t:"Mania & Phobia",w:[
+["claustrophobia","n","fear of enclosed places","claustrum lock"],
+["claustrophobe","n","sufferer of that fear"],
+["claustrophobic","adj","panicky when closed in"],
+["agoraphobia","n","fear of open/public places","agora marketplace"],
+["agoraphobe","n","sufferer of that fear"],
+["agoraphobic","adj","afraid of open spaces"],
+["acrophobia","n","fear of heights","akros topmost"],
+["acrophobe","n","sufferer of height-fear"],
+["acrophobic","adj","terrified of heights"]]},
+{r:"incendo / ardo",l:"Latin",m:"to set alight / to burn",t:"Mania & Phobia",w:[
+["incendiary","n/adj","fire-starting; inflammatory"],
+["incendiarism","n","malicious fire-setting"],
+["arson","n","criminal burning","ardo, arsus burn"],
+["arsonist","n","deliberate fire-setter"]]},
+{r:"bonus, bene",l:"Latin",m:"good, well",t:"Good & Bad",w:[
+["bonus","n","extra good thing"],
+["bonbon","n","candy (good-good)"],
+["benevolent","adj","wishing others well","volo to wish"],
+["benevolence","n","goodwill"],
+["benign","adj","kindly; harmless"],
+["benignity","n","gentle kindness"],
+["benignant","adj","graciously kind"],
+["benignancy","n","kindliness"],
+["benediction","n","blessing (good words)","dico to say"],
+["benedictory","adj","blessing-giving"],
+["beneficent","adj","doing active good","facio to do"],
+["beneficence","n","active kindness"],
+["benefactor","n","one who does good, a giver"],
+["benefactress","n","female benefactor"],
+["benefaction","n","charitable gift"],
+["beneficiary","n","receiver of the benefit"],
+["benefit","n","advantage, good result"],
+["beneficial","adj","helpful"]]},
+{r:"malus, mal",l:"Latin",m:"bad, evil",t:"Good & Bad",w:[
+["malign","v/adj","slander; evil in nature"],
+["malignity","n","deep-seated ill will"],
+["malignant","adj","actively evil; cancerous"],
+["malignancy","n","cancerous growth; evilness"],
+["malady","n","illness"],
+["malaise","n","vague feeling of being unwell"],
+["malicious","adj","spiteful"],
+["malice","n","desire to harm"],
+["maladroit","adj","clumsy (bad right-hand)","droit right"],
+["maladroitness","n","awkward ineptness"],
+["malediction","n","curse (bad words)","dico to say"],
+["maledictory","adj","cursing"],
+["malevolent","adj","wishing others harm","volo to wish"],
+["malevolence","n","ill will"],
+["maleficent","adj","doing active harm","facio to do"],
+["maleficence","n","harmful wrongdoing"],
+["malefactor","n","evildoer, criminal"],
+["malefaction","n","evil deed"]]},
+{r:"pejor",l:"Latin",m:"worse",t:"Good & Bad",w:[
+["pejorative","adj","belittling, disparaging in tone"]]},
+{r:"noceo",l:"Latin",m:"to harm",t:"Good & Bad",w:[
+["innocuous","adj","harmless","in- not"],
+["innocent","adj","guiltless"],
+["noxious","adj","harmful, poisonous"]]},
+{r:"castigatus",l:"Latin",m:"punished, corrected",t:"Good & Bad",w:[
+["castigate","v","rebuke severely"],
+["castigation","n","harsh scolding"]]},
+{r:"corrigo",l:"Latin",m:"to correct",t:"Good & Bad",w:[
+["incorrigible","adj","beyond correction","in- not"],
+["incorrigibility","n","hopeless unreformability"]]},
+{r:"clam",l:"Latin",m:"secretly",t:"Good & Bad",w:[
+["clandestine","adj","kept skillfully secret"],
+["surreptitious","adj","stealthy, sneaky (related)"],
+["surreptitiousness","n","furtiveness"]]},
+{r:"vivo",l:"Latin",m:"to live",t:"Life & Age",w:[
+["vivid","adj","full of life, intense"],
+["vividness","n","lifelike intensity"],
+["vivacious","adj","bubbling with life"],
+["vivacity","n","lively spirit"],
+["revive","v","bring back to life","re- again"],
+["revival","n","return to life or use"],
+["convivial","adj","festive, feast-loving","con- with (convivium feast)"],
+["conviviality","n","merry sociability"],
+["viviparous","adj","bearing live young","pario bring forth"],
+["joie de vivre","n","joy of living (Fr.)"],
+["bon vivant","n","lover of good living (Fr.)"]]},
+{r:"vita",l:"Latin",m:"life",t:"Life & Age",w:[
+["vital","adj","necessary to life"],
+["vitality","n","life force"],
+["vitamin","n","life-sustaining substance"],
+["vitalise","v","fill with life"],
+["vitalisation","n","energizing"],
+["revitalise","v","bring new life to","re- again"],
+["revitalisation","n","renewal"],
+["devitalise","v","drain the life from","de- away"],
+["devitalisation","n","sapping of vigor"]]},
+{r:"bios",l:"Greek",m:"life",t:"Life & Age",w:[
+["biography","n","a life, written","graphein write"],
+["autobiography","n","your own life, written","autos self"],
+["biopsy","n","look at living tissue","opsis sight"],
+["autopsy","n","see for yourself: postmortem exam","autos self"]]},
+{r:"ovum",l:"Latin",m:"egg",t:"Life & Age",w:[
+["oval","adj","egg-shaped"],
+["ovoid","adj","egg-like in solid form"],
+["ovary","n","egg-producing organ"],
+["ovarian","adj","of the ovaries"],
+["ovulate","v","release an egg"],
+["ovulation","n","egg release"],
+["ovum","n","egg cell"],
+["oviparous","adj","egg-laying","pario bring forth"]]},
+{r:"genesis",l:"Greek",m:"birth, origin",t:"Life & Age",w:[
+["genesis","n","origin, beginning"],
+["gene","n","unit of heredity"],
+["genetics","n","science of heredity"],
+["genetic","adj","of genes"],
+["geneticist","n","heredity scientist"],
+["genealogy","n","family-origin tracing","logos study"],
+["genealogical","adj","of family trees"],
+["genealogist","n","family-tree researcher"],
+["genital","adj","of the birth organs"],
+["congenital","adj","present from birth","con- with"],
+["hereditary","adj","passed down by blood (related)"]]},
+{r:"senex",l:"Latin",m:"old",t:"Life & Age",w:[
+["senile","adj","weakened by old age"],
+["senility","n","mental decay of age"],
+["senior","adj/n","older (person)"],
+["seniority","n","rank by longer service"],
+["senate","n","council of elders"],
+["senescent","adj","growing old","-escent becoming"],
+["senescence","n","the aging process"]]},
+{r:"-escere (suffix)",l:"Latin",m:"to begin to be; becoming",t:"Life & Age",w:[
+["adolescent","n/adj","growing toward adulthood"],
+["convalescent","n/adj","growing back to health","con- + valere be strong"],
+["obsolescent","adj","growing out of use"],
+["putrescent","adj","growing rotten"]]},
+{r:"vanesco",l:"Latin",m:"to vanish",t:"Life & Age",w:[
+["evanesce","v","fade from sight","e- out + -esce"],
+["evanescent","adj","vanishing like vapor"],
+["evanescence","n","fleetingness"]]},
+{r:"ephemera",l:"Greek",m:"lasting a day",t:"Life & Age",w:[
+["ephemeral","adj","short-lived"]]},
+{r:"vegeto",l:"Latin",m:"to grow, enliven",t:"Life & Age",w:[
+["vegetate","v","live an inert, mindless life"],
+["vegetation","n","plant life"]]},
+{r:"Animal roots",l:"Latin",m:"one adjective per beast",t:"Animals",w:[
+["bovine","adj","cow-like; placidly dull","bovis ox"],
+["leonine","adj","lion-like","leo lion"],
+["canine","adj/n","dog-like; a dog or pointed tooth","canis dog"],
+["feline","adj","cat-like","felis cat"],
+["porcine","adj","pig-like","porcus pig (cf. pork)"],
+["vulpine","adj","fox-like; cunning","vulpes fox"],
+["ursine","adj","bear-like","ursus bear"],
+["lupine","adj","wolf-like","lupus wolf"],
+["equine","adj","horse-like","equus horse"],
+["piscine","adj","fish-like","piscis fish"]]},
+{r:"equus",l:"Latin",m:"horse",t:"Animals",w:[
+["equestrian","n/adj","horse rider; of riding"],
+["equestrienne","n","female horse rider"]]},
+{r:"caballus",l:"Latin",m:"horse (a work nag)",t:"Animals",w:[
+["cavalier","n/adj","horseman; offhandedly dismissive","via Italian cavaliere"],
+["cavalcade","n","procession on horseback","via Italian cavalcata"],
+["cavalry","n","mounted troops","via Italian cavalleria"]]},
+{r:"cheval",l:"French",m:"horse (from Latin caballus)",t:"Animals",w:[
+["chivalry","n","knightly code of honor","Old French chevalerie"],
+["chivalrous","adj","gallantly honorable"],
+["chivalric","adj","of knighthood"]]},
+{r:"zoion",l:"Greek",m:"animal",t:"Animals",w:[
+["zoology","n","science of animals","logos study"],
+["zoological","adj","of animal science"],
+["zodiac","n","circle of animal star-signs"],
+["zodiacal","adj","of the zodiac"]]},
+{r:"astron / aster",l:"Greek",m:"star",t:"Science & Cosmos",w:[
+["astronomy","n","law of the stars","nomos law"],
+["astronomer","n","scientist of the skies"],
+["astronomical","adj","of the stars; vast"],
+["astrology","n","star-based fortune telling","logos study"],
+["astrologer","n","horoscope caster"],
+["astrological","adj","of astrology"],
+["disaster","n","event under an ill star","dis- against"],
+["disastrous","adj","calamitous"],
+["asterisk","n","little star *"],
+["astrophysics","n","physics of the stars"],
+["astronaut","n","star sailor","nautes sailor"],
+["cosmonaut","n","universe sailor","kosmos universe"],
+["nautical","adj","of ships and sailing","naus ship"],
+["nausea","n","seasickness; queasiness","naus ship"]]},
+{r:"nomos",l:"Greek",m:"law, order",t:"Science & Cosmos",w:[
+["autonomy","n","self-rule","autos self"],
+["autonomous","adj","self-governing"],
+["metronome","n","beat-measuring pendulum","metron measure"]]},
+{r:"ge, geo-",l:"Greek",m:"earth",t:"Science & Cosmos",w:[
+["geology","n","science of the earth","logos study"],
+["geologist","n","earth scientist"],
+["geological","adj","of earth science"],
+["geometry","n","earth measurement","metron measure"],
+["geometrician","n","geometry expert"],
+["geometric","adj","of geometry"],
+["geography","n","earth description","graphein write"],
+["geographer","n","mapper of the earth"],
+["geographic","adj","of geography"],
+["George","n","earth worker, farmer","ergon work"]]},
+{r:"botane",l:"Greek",m:"plant",t:"Science & Cosmos",w:[
+["botany","n","science of plants"],
+["botanical","adj","of plants"]]},
+{r:"kentron",l:"Greek",m:"center",t:"Science & Cosmos",w:[
+["eccentric","adj/n","off-center; oddball","ek- out"],
+["eccentricity","n","odd quirk","(map: ecccentric)"]]},
+{r:"ergon",l:"Greek",m:"work",t:"Science & Cosmos",w:[
+["energy","n","working power within","en- in"],
+["erg","n","unit of work"],
+["synergism","n","combined action exceeding parts","syn- together"],
+["synergy","n","cooperative amplification"]]},
+{r:"voro",l:"Latin",m:"to devour",t:"Appetite & Desire",w:[
+["voracious","adj","greedily devouring"],
+["voraciousness","n","insatiable appetite"],
+["carnivorous","adj","flesh-eating","carnis flesh"],
+["carnivore","n","meat eater"],
+["herbivorous","adj","plant-eating","herba plant"],
+["herbivore","n","plant eater"],
+["omnivorous","adj","eating everything","omni all"],
+["omnivore","n","eater of all foods"]]},
+{r:"carnis",l:"Latin",m:"flesh",t:"Appetite & Desire",w:[
+["carnal","adj","of the flesh, sensual"],
+["carnality","n","sensuality"],
+["carnage","n","slaughter of flesh"],
+["carnelian","n","flesh-red gemstone"],
+["carnival","n","farewell-to-flesh festival","vale farewell"],
+["incarnate","adj","in bodily flesh","in- in"],
+["incarnate","v","embody in flesh"],
+["reincarnation","n","rebirth in a new body","re- again"]]},
+{r:"bibo",l:"Latin",m:"to drink",t:"Appetite & Desire",w:[
+["bibulous","adj","fond of the bottle"],
+["imbibe","v","drink in","im- in (map: imbide)"],
+["bib","n","chin cloth for drinking"]]},
+{r:"lechier (OFr.)",l:"French",m:"to lick",t:"Appetite & Desire",w:[
+["lecher","n","man of uncontrolled lust"],
+["lechery","n","gross indulgence of lust"],
+["lecherous","adj","lustful"]]},
+{r:"libido / lascivia / lubricus",l:"Latin",m:"desire / playfulness / slippery",t:"Appetite & Desire",w:[
+["libidinous","adj","driven by lust","libido desire"],
+["lascivious","adj","lewdly wanton","lascivia play"],
+["lubricious","adj","slippery; lewd","lubricus slippery"],
+["lubricity","n","slipperiness; smuttiness"],
+["lubricate","v","make slippery"]]},
+{r:"licere",l:"Latin",m:"to be permitted",t:"Appetite & Desire",w:[
+["license","n","permission"],
+["licentious","adj","morally unrestrained"],
+["illicit","adj","not permitted","il- not"]]},
+{r:"lewd / lust (OE)",l:"Old English",m:"vulgar / desire",t:"Appetite & Desire",w:[
+["lewd","adj","indecently vulgar"],
+["lust","n","raw craving"],
+["lustful","adj","full of desire"]]},
+{r:"prurio",l:"Latin",m:"to itch",t:"Appetite & Desire",w:[
+["prurient","adj","itchingly lustful in curiosity"],
+["prurience","n","prying indecent interest"],
+["pruritus","n","itching","(map: pruritis)"],
+["pruritic","adj","itchy"]]},
+{r:"ambulo",l:"Latin",m:"to walk",t:"Motion & Change",w:[
+["amble","v","walk at an easy pace"],
+["ambulance","n","walking hospital (orig.)"],
+["ambulatory","adj","able to walk"],
+["perambulate","v","walk through, stroll","per- through"],
+["perambulation","n","a leisurely walk"],
+["perambulator","n","baby carriage, pram"],
+["preamble","n","introduction that walks before","pre- before"],
+["somnambulism","n","sleepwalking","somnus sleep"]]},
+{r:"volvo, volutus",l:"Latin",m:"to roll",t:"Motion & Change",w:[
+["revolve","v","roll around","re- back"],
+["revolution","n","full turn; overthrow"],
+["revolutionary","adj/n","radically overturning"],
+["involve","v","roll into, entangle","in- in"],
+["evolve","v","unroll, develop gradually","e- out"],
+["evolution","n","gradual unrolling"],
+["evolutionary","adj","of gradual change"],
+["voluble","adj","rolling fluently in speech"],
+["volubility","n","glib fluency"]]},
+{r:"vacillo",l:"Latin",m:"to sway",t:"Motion & Change",w:[
+["vacillate","v","waver between choices"],
+["vacillation","n","indecisive swaying"],
+["vacillatory","adj","wavering"],
+["ambivalent","adj","pulled both ways","ambi- both + valere"],
+["ambivalence","n","simultaneous opposite feelings"]]},
+{r:"oscillum",l:"Latin",m:"a swing",t:"Motion & Change",w:[
+["oscillate","v","swing back and forth"],
+["oscillation","n","regular back-and-forth"]]},
+{r:"sequor",l:"Latin",m:"to follow",t:"Motion & Change",w:[
+["sequel","n","what follows"],
+["sequence","n","ordered following"],
+["subsequent","adj","following after","sub- under"],
+["obsequious","adj","followingly servile","ob- toward"],
+["obsequies","n","funeral rites (final following)"]]},
+{r:"via",l:"Latin",m:"road, way",t:"Motion & Change",w:[
+["obviate","v","clear from the road, make needless","ob- against"],
+["obviation","n","removal of a difficulty"],
+["trivial","adj","three-roads commonplace","tri- three"],
+["triviality","n","trifling matter"],
+["trivia","n","unimportant details"]]},
+{r:"levis",l:"Latin",m:"light (in weight)",t:"Motion & Change",w:[
+["levity","n","unseemly lightness, joking"],
+["levitate","v","float lightly upward"],
+["levitation","n","floating in air"],
+["relieve","v","lighten a burden","re- again"],
+["alleviate","v","make lighter, ease","ad- toward"],
+["alleviation","n","easing"],
+["alleviative","adj","pain-lightening"],
+["elevate","v","raise up","ex- out"],
+["elevator","n","lifting machine"]]},
+{r:"verto",l:"Latin",m:"to turn",t:"Motion & Change",w:[
+["versatile","adj","turning easily to many skills"],
+["versatility","n","many-sided ability"],
+["introvert","n","one turned inward","intro- within"],
+["extrovert","n","one turned outward","extro- outside"],
+["ambivert","n","one turned both ways","ambi- both"]]},
+{r:"alter",l:"Latin",m:"other",t:"Motion & Change",w:[
+["alter","v","make otherwise, change"],
+["alteration","n","a change"],
+["alternate","v","take turns"],
+["alternate","adj/n","every other; a substitute"],
+["alternative","n/adj","the other choice"],
+["altercation","n","heated dispute"],
+["altruism","n","concern for others"],
+["altruist","n","unselfish person"],
+["altruistic","adj","selfless"]]},
+{r:"ambi",l:"Latin",m:"both",t:"Motion & Change",w:[
+["ambiguous","adj","readable both ways"],
+["ambiguity","n","double meaning"],
+["double entendre","n","two-way phrase, one risqué (Fr.)"]]},
+{r:"somnus",l:"Latin",m:"sleep",t:"Sleep",w:[
+["insomnia","n","inability to sleep","in- not"],
+["insomniac","n","sleepless sufferer"],
+["insomnious","adj","sleepless"],
+["somnolent","adj","drowsy"],
+["somnolence","n","sleepiness"],
+["somnific","adj","sleep-bringing"],
+["somniferous","adj","bearing sleep","fero carry"],
+["somniloquent","adj","talking in sleep","loquor speak"],
+["somniloquence","n","sleep-talking"],
+["somniloquist","n","sleep-talker"],
+["somnambulism","n","sleepwalking","ambulo walk"],
+["somnambulist","n","sleepwalker"],
+["somnambulistic","adj","sleepwalking-like"]]},
+{r:"sopor",l:"Latin",m:"deep sleep",t:"Sleep",w:[
+["soporific","adj/n","sleep-inducing (drug)","fic- (facio) make"]]},
+{r:"magnus",l:"Latin",m:"great, large",t:"Size & Power",w:[
+["magnate","n","person of great power"],
+["magnum","n","large wine bottle"],
+["magnum opus","n","one's greatest work","opus work"],
+["magnify","v","make greater","fic- make"],
+["magnificent","adj","grandly splendid"],
+["magnitude","n","greatness of size","-tude state"]]},
+{r:"omni",l:"Latin",m:"all",t:"Size & Power",w:[
+["omniscient","adj","all-knowing","sciens knowing"],
+["omniscience","n","total knowledge"],
+["omnipresent","adj","present everywhere"],
+["omnipresence","n","being everywhere at once"],
+["omnipotent","adj","all-powerful","potens powerful"],
+["omnipotence","n","unlimited power"],
+["omnibus","n","(bus) for all; all-in-one volume"]]},
+{r:"potens, potentis",l:"Latin",m:"powerful",t:"Size & Power",w:[
+["potent","adj","powerful"],
+["potentate","n","mighty ruler"],
+["potential","adj/n","power not yet realized"],
+["impotent","adj","powerless","im- not"]]},
+{r:"ubique",l:"Latin",m:"everywhere",t:"Size & Power",w:[
+["ubiquitous","adj","found everywhere"],
+["ubiquity","n","omnipresence"]]},
+{r:"summus",l:"Latin",m:"highest",t:"Size & Power",w:[
+["sum","n","the total"],
+["summit","n","highest point"],
+["consummate","v","bring to completion","con- with"],
+["consummate","adj","supremely accomplished"],
+["consummation","n","completion, fulfillment"]]},
+{r:"chronos",l:"Greek",m:"time",t:"Time",w:[
+["chronic","adj","lasting a long time"],
+["chronicity","n","long duration"],
+["anachronism","n","thing out of its time","ana- back"],
+["anachronistic","adj","time-misplaced"],
+["anachronous","adj","out of date order"],
+["chronology","n","time-ordered account","logos study"],
+["chronological","adj","in time order"],
+["chronologist","n","expert in dating events"],
+["chronometer","n","precision timekeeper","metron measure"],
+["chronometry","n","time measurement"],
+["chronometric","adj","of time measurement"],
+["synchronise","v","time together","syn- together"],
+["synchronisation","n","timing in step"],
+["synchronous","adj","simultaneous"]]},
+{r:"vetus",l:"Latin",m:"old",t:"Time",w:[
+["veteran","n","long-experienced person"],
+["inveterate","adj","deep-rooted by long habit","in- in"],
+["inveteracy","n","ingrained persistence"]]},
+{r:"nox, noctis",l:"Latin",m:"night",t:"Time",w:[
+["nocturnal","adj","of the night"],
+["nocturne","n","dreamy night piece (music)"],
+["equinox","n","equal night and day","aequus equal"],
+["equinoctial","adj","of the equinox"]]},
+{r:"aequus",l:"Latin",m:"equal",t:"Equality & Balance",w:[
+["equator","n","circle dividing earth equally"],
+["equity","n","fairness"],
+["equitable","adj","fair to all"],
+["equality","n","equal status"],
+["equable","adj","evenly steady in temper"],
+["equability","n","steady evenness"],
+["equivocate","v","use equal-voiced double talk","vox voice"],
+["equivocation","n","deliberate ambiguity"],
+["equivocal","adj","two-voiced, ambiguous"],
+["unequivocal","adj","admitting one meaning only","un- not"],
+["iniquity","n","wickedness (un-equal dealing)","in- not"],
+["iniquitous","adj","grossly unjust"],
+["inequity","n","unfairness"],
+["inequitable","adj","unfair"]]},
+{r:"par",l:"Latin",m:"equal",t:"Equality & Balance",w:[
+["par","n","the standard level"],
+["peer","n","an equal"],
+["pair","n","two equals together"],
+["parity","n","exact equality"],
+["disparity","n","inequality","dis- apart"],
+["disparate","adj","utterly unlike"],
+["disparage","v","belittle as unequal"],
+["disparagement","n","belittling talk"],
+["compare","v","set equals side by side","com- with"],
+["comparable","adj","matchable"],
+["comparative","adj","judged by comparison"]]},
+{r:"latus, lateris / libra",l:"Latin",m:"side / balance scale",t:"Equality & Balance",w:[
+["equilateral","adj","equal-sided","aequus equal"],
+["equilibrium","n","balanced state"],
+["equilibrist","n","tightrope balancer"]]},
+{r:"congruus",l:"Latin",m:"fitting together",t:"Equality & Balance",w:[
+["incongruous","adj","out of keeping, mismatched","in- not"],
+["incongruity","n","jarring mismatch"]]},
+{r:"opulentus / fluo",l:"Latin",m:"wealthy / to flow",t:"Wealth & Poverty",w:[
+["opulent","adj","luxuriously wealthy"],
+["opulence","n","lavish abundance"],
+["affluent","adj","wealthy (money flows in)","af- toward"],
+["affluence","n","flowing abundance"]]},
+{r:"penuria",l:"Latin",m:"want, scarcity",t:"Wealth & Poverty",w:[
+["penury","n","extreme poverty"],
+["penurious","adj","stingy; poverty-stricken"],
+["destitute","adj","utterly without means (related)"],
+["destitution","n","total lack"],
+["parsimonious","adj","excessively sparing (related)"],
+["parsimony","n","unreasonable frugality"],
+["indigent","adj","needy, poor (related)"],
+["indigence","n","hard-up poverty"]]},
+{r:"pecus",l:"Latin",m:"cattle (early wealth)",t:"Wealth & Poverty",w:[
+["impecunious","adj","chronically penniless","im- not"],
+["pecuniary","adj","of money"]]},
+{r:"facio, factus (fy-, fic-)",l:"Latin",m:"to make, to do",t:"Doing & Making",w:[
+["fact","n","thing done, reality"],
+["factory","n","place of making","-ory place"],
+["fiction","n","something made up"],
+["manufacture","n/v","making by hand (now machine)","manus hand"],
+["artificial","adj","made by human art"]]},
+{r:"opus, opero",l:"Latin",m:"work",t:"Doing & Making",w:[
+["opera","n","musical work"],
+["operate","v","work, run"],
+["operator","n","one who works a machine"]]},
+{r:"dono",l:"Latin",m:"to give",t:"Doing & Making",w:[
+["donate","v","give"],
+["donor","n","giver"],
+["donation","n","gift"],
+["condone","v","give a pass to, overlook","con- with"],
+["condonation","n","tacit forgiveness"]]},
+{r:"volo",l:"Latin",m:"to will, to wish",t:"Doing & Making",w:[
+["voluntary","adj","done by free will"],
+["involuntary","adj","done without will","in- not"],
+["volunteer","n/v","willing offerer"],
+["volition","n","act of willing, choice"]]},
+{r:"militis",l:"Latin",m:"soldier",t:"Doing & Making",w:[
+["militate","v","work like a force (against)"],
+["militant","n/adj","combative fighter"],
+["militancy","n","fighting spirit"]]},
+{r:"similis, simulo",l:"Latin",m:"like; to copy",t:"Doing & Making",w:[
+["simulate","v","pretend, imitate"],
+["simulation","n","imitation of the real"],
+["dissimulate","v","hide true feelings","dis- apart"],
+["dissimulation","n","masking of motives"],
+["dissimulator","n","concealer of feelings"],
+["dissemble","v","disguise intentions"],
+["dissemblance","n","false front"]]},
+{r:"scintilla",l:"Latin",m:"spark",t:"Doing & Making",w:[
+["scintillate","v","sparkle with wit"],
+["scintillation","n","sparkling"],
+["scintilla","n","faintest spark, tiny trace"]]},
+{r:"punctus / pungo",l:"Latin",m:"point / to prick",t:"Doing & Making",w:[
+["punctuate","v","mark with points"],
+["punctual","adj","on the point of time"],
+["punctuality","n","on-timeness"],
+["punctilious","adj","exact about fine points"],
+["punctiliousness","n","scrupulous exactness"],
+["puncture","n","a pricked hole"],
+["acupuncture","n","needle-point therapy","acus needle (map: acupunture)"],
+["pungent","adj","sharply piercing to smell/wit"],
+["pungency","n","biting sharpness"]]},
+];
+
+// Example sentences, keyed by root then "word|pos"
+const SENT={
+"specto, spic":{
+"inspect|v":"Customs officers inspect every suitcase that looks suspicious.",
+"introspect|v":"After the argument he sat quietly to introspect on his own temper.",
+"introspection|n":"A week of introspection convinced her the job was wrong for her.",
+"introspective|adj":"He grew introspective in winter, journaling long into the night.",
+"prospect|n":"The prospect of a raise kept the whole team motivated.",
+"prospective|adj":"She showed the apartment to three prospective tenants today.",
+"retrospect|n":"In retrospect, selling the house that year was a mistake.",
+"circumspect|adj":"Be circumspect about what you post; employers are watching.",
+"circumspection|n":"He handled the merger rumors with lawyerly circumspection.",
+"spectacle|n":"The opening ceremony was a dazzling spectacle of light and dance.",
+"spectacles|n":"Grandpa pushed his spectacles up and squinted at the menu.",
+"spectacular|adj":"The comet put on a spectacular show over the desert.",
+"spectator|n":"A spectator ran onto the field and delayed the match.",
+"conspicuous|adj":"The red coat made her conspicuous in the gray crowd.",
+"perspicuous|adj":"Her perspicuous summary made the tax code almost readable.",
+"perspicuity|n":"Judges praised the perspicuity of the young lawyer's brief.",
+"perspicacious|adj":"A perspicacious investor sensed the crash months early.",
+"perspicacity|n":"Her perspicacity about people made her a superb recruiter.",
+"specious|adj":"The ad's specious logic fooled thousands of buyers.",
+"speciousness|n":"Economists exposed the speciousness of the get-rich scheme."},
+"oculus":{
+"ocular|adj":"The optometrist ran a full ocular exam before prescribing lenses.",
+"oculist|n":"In old novels, the village oculist fitted everyone's glasses.",
+"binoculars|n":"She tracked the eagles through a pair of binoculars.",
+"monocle|n":"The old baron wore a monocle on a silver chain.",
+"inoculate|v":"Nurses will inoculate students against measles this Friday."},
+"ophthalmos":{
+"ophthalmology|n":"She spent four years of residency in ophthalmology.",
+"ophthalmological|adj":"The clinic bought new ophthalmological scanners.",
+"ophthalmologist|n":"An ophthalmologist can treat disease, not just fit glasses."},
+"opsis, optikos":{
+"optometrist|n":"The optometrist said my left eye had weakened slightly.",
+"optometry|n":"She opened her own optometry practice downtown.",
+"optometric|adj":"The optometric exam took barely twenty minutes.",
+"optician|n":"The optician adjusted the frames to fit my nose.",
+"optics|n":"Fiber networks are a triumph of modern optics.",
+"optical|adj":"It looked bent in the water — just an optical illusion."},
+"credo":{
+"credence|n":"The new evidence gave credence to her alibi.",
+"credentials|n":"He presented his credentials before addressing the board.",
+"creed|n":"The clinic treats everyone, regardless of creed or income.",
+"credo|n":"Underpromise and overdeliver — that was her professional credo.",
+"credible|adj":"The witness seemed credible, calm and consistent.",
+"credibility|n":"One leaked lie destroyed the paper's credibility.",
+"incredible|adj":"The gymnast's final routine was simply incredible.",
+"incredibility|n":"The sheer incredibility of his excuse made us laugh.",
+"credulous|adj":"Credulous fans believed the celebrity endorsement instantly.",
+"credulity|n":"The scam preyed on the credulity of new investors.",
+"incredulous|adj":"She was incredulous when told she had won the lottery.",
+"incredulity|n":"He stared at the bill in open incredulity.",
+"gullible|adj":"Only a gullible tourist would pay that price for a keychain.",
+"gullibility|n":"Phishing emails exploit ordinary human gullibility.",
+"naïve|adj":"It was naïve to expect the loan without collateral.",
+"naïveté|n":"Her naïveté about contracts cost her the royalties.",
+"ingenuous|adj":"The child gave an ingenuous account of exactly what happened.",
+"ingenuousness|n":"His ingenuousness disarmed even hostile reporters.",
+"disingenuous|adj":"It was disingenuous of him to claim he never saw the memo.",
+"disingenuousness|n":"Voters punished the senator's disingenuousness at the polls."},
+"gnostos, gnosis":{
+"agnostic|n/adj":"He remained agnostic, saying the question was beyond proof.",
+"agnosticism|n":"Her agnosticism was thoughtful rather than dismissive.",
+"diagnose|v":"Doctors used a scan to diagnose the fracture quickly.",
+"diagnosis|n":"The second diagnosis contradicted the first entirely.",
+"diagnostic|adj":"The mechanic ran a diagnostic test on the engine.",
+"diagnostician|n":"House was famous as a brilliant, abrasive diagnostician.",
+"prognosis|n":"With early treatment, the prognosis is excellent.",
+"prognosticate|v":"Pundits love to prognosticate about election results.",
+"prognostication|n":"His gloomy prognostication about the market proved wrong."},
+"scio":{
+"science|n":"Vaccination is one of science's greatest victories.",
+"conscience|n":"His conscience nagged him about the unreported dent.",
+"conscious|adj":"The patient stayed conscious throughout the procedure.",
+"consciousness|n":"She lost consciousness for a moment after the fall.",
+"nescient|adj":"He was utterly nescient of the customs of his hosts.",
+"nescience|n":"The essay mocked the general nescience about geography.",
+"prescient|adj":"Her prescient warning about the flood saved the archive.",
+"prescience|n":"Investors credited his prescience, not his luck.",
+"unconscionable|adj":"Charging that rent during a crisis is unconscionable.",
+"unconscionability|n":"The court struck the contract for unconscionability."},
+"notus":{
+"noted|adj":"A noted historian will give the keynote lecture.",
+"notorious|adj":"The pass is notorious for sudden blizzards.",
+"notoriety|n":"The scandal brought him notoriety, not fame."},
+"theos":{
+"monotheism|n":"Monotheism centers worship on a single god.",
+"monotheist|n":"As a monotheist, she found the temple's many idols striking.",
+"monotheistic|adj":"Three great monotheistic faiths arose in the same region.",
+"atheism|n":"His atheism came after years of quiet questioning.",
+"atheist|n":"The atheist and the priest debated respectfully for hours.",
+"atheistic|adj":"The regime enforced an officially atheistic ideology.",
+"polytheism|n":"Ancient Greek polytheism filled Olympus with quarreling gods.",
+"polytheist|n":"A polytheist may honor different gods for different needs.",
+"polytheistic|adj":"The epic reflects a richly polytheistic worldview.",
+"theology|n":"She left engineering to study theology at seminary.",
+"theologian|n":"The theologian reconciled the old texts with new science.",
+"theological|adj":"Their quarrel was theological, not personal."},
+"fides":{
+"fidelity|n":"The dog's fidelity to its owner never wavered.",
+"infidelity|n":"The marriage collapsed under repeated infidelity.",
+"infidel|n":"Medieval armies branded their enemies infidels.",
+"bona fide|adj":"Only bona fide residents may use the parking permits."},
+"loquor":{
+"loquacious|adj":"My loquacious barber narrates every haircut in detail.",
+"loquacity|n":"Two espressos fueled an hour of unstoppable loquacity.",
+"eloquent|adj":"Her eloquent plea moved the jury to tears.",
+"eloquence|n":"Lincoln's eloquence turned two minutes into history.",
+"magniloquent|adj":"The duke's magniloquent toast went on for twenty minutes.",
+"magniloquence|n":"Beneath the magniloquence, his speech said nothing.",
+"grandiloquent|adj":"The menu was grandiloquent about a plain cheese sandwich.",
+"grandiloquence|n":"Award shows bring out everyone's worst grandiloquence.",
+"soliloquy|n":"Hamlet's soliloquy weighs being against not being.",
+"soliloquist|n":"The actor was a gifted soliloquist, alone yet riveting.",
+"soliloquise|v":"Left alone on stage, the villain began to soliloquise.",
+"ventriloquism|n":"Ventriloquism makes the dummy seem to do the talking.",
+"ventriloquist|n":"The ventriloquist never moved his lips once.",
+"ventriloquistic|adj":"She had a ventriloquistic trick of throwing her voice.",
+"ventriloquise|v":"He could ventriloquise so the voice came from the closet.",
+"colloquial|adj":"Keep the tone colloquial — write like you talk.",
+"colloquialism|n":"The subtitles struggled with every American colloquialism.",
+"circumlocution|n":"Just say no — spare me the polite circumlocution.",
+"circumlocutory|adj":"His circumlocutory apology never included the word sorry."},
+"dico, dictus":{
+"dictate|v":"She likes to dictate memos while driving to work.",
+"dictator|n":"The dictator tolerated no newspapers but his own.",
+"dictation|n":"The secretary took dictation at ninety words a minute.",
+"dictatorial|adj":"His dictatorial style drove three assistants to quit.",
+"contradict|v":"The receipts contradict his story completely.",
+"predict|v":"Forecasters predict rain for the entire weekend.",
+"addiction|n":"He finally beat his addiction to nicotine."},
+"vox, vocis":{
+"vocal|adj":"A vocal minority dominated the town meeting.",
+"vocalise|v":"Don't just resent it — vocalise your concerns.",
+"vocalist|n":"The band auditioned five vocalists before choosing her.",
+"vociferous|adj":"Vociferous fans drowned out the referee's whistle.",
+"vociferousness|n":"The vociferousness of the protest surprised city hall.",
+"vociferate|v":"He began to vociferate about the parking ticket.",
+"vociferation|n":"Their vociferation could be heard three floors down."},
+"taceo":{
+"tacit|adj":"They had a tacit agreement never to discuss politics.",
+"tacitness|n":"The tacitness of her consent troubled the lawyer.",
+"taciturn|adj":"The taciturn farmer answered in single syllables.",
+"taciturnity|n":"His taciturnity made the interview painfully short.",
+"reticent|adj":"She was reticent about her years abroad.",
+"reticence|n":"His reticence about salary made negotiation awkward."},
+"Laconia":{
+"laconic|adj":"His laconic reply — maybe — ended the discussion.",
+"laconicity|n":"Editors admired the laconicity of her prose.",
+"laconism|n":"If — the Spartans' one-word answer — is history's great laconism.",
+"laconicism|n":"Military dispatches favor laconicism over flourish."},
+"garrio":{
+"garrulous|adj":"A garrulous seatmate talked through the whole flight.",
+"garrulity|n":"Age increased his garrulity but not his accuracy."},
+"strepo":{
+"obstreperous|adj":"The obstreperous toddler howled through the ceremony."},
+"nego":{
+"negate|v":"One typo can negate an otherwise perfect contract.",
+"negation|n":"Her shrug was a complete negation of interest.",
+"negative|adj":"The test came back negative, to everyone's relief.",
+"negativity|n":"Constant negativity poisoned the team's morale.",
+"abnegate|v":"Monks abnegate comfort in pursuit of clarity.",
+"self-abnegating|adj":"Her self-abnegating devotion left no time for herself."},
+"cogo":{
+"cogent|adj":"She made a cogent case for delaying the launch.",
+"cogency|n":"The cogency of his argument silenced the skeptics."},
+"phone":{
+"cacophonous|adj":"The kindergarten band was gloriously cacophonous.",
+"saxophone|n":"A lone saxophone drifted from the subway platform.",
+"xylophone|n":"The toddler hammered the xylophone with delight.",
+"phonics|n":"Phonics teaches children to sound out new words."},
+"Eu-":{
+"euphoria|n":"A wave of euphoria swept the stadium at the final whistle.",
+"euphoric|adj":"She was euphoric for days after the acceptance letter.",
+"euphemism|n":"Let go is a euphemism for fired.",
+"euphemistic|adj":"Collateral damage is a euphemistic phrase for a grim thing.",
+"euphony|n":"The poem was chosen purely for its euphony.",
+"euphonious|adj":"Italian sounds euphonious even when discussing plumbing.",
+"euphonic|adj":"She rearranged the words for a more euphonic line.",
+"eulogy|n":"His daughter delivered a eulogy that was funny and devastating.",
+"eulogistic|adj":"The obituary was eulogistic to the point of fiction.",
+"eulogise|v":"Colleagues eulogised her patience and her fierce standards.",
+"eulogist|n":"The eulogist paused, gathered himself, and went on.",
+"euthanasia|n":"The vet gently recommended euthanasia for the suffering dog."},
+"persiflage (Fr.)":{
+"persiflage|n":"Their debate was all persiflage, no real disagreement.",
+"badinage|n":"The old friends fell into their usual badinage."},
+"verbum":{
+"verb|n":"Pick a stronger verb and the sentence wakes up.",
+"verbal|adj":"They had only a verbal agreement, nothing signed.",
+"verbatim|adv":"She quoted the ruling verbatim from memory.",
+"verbiage|n":"Cut the verbiage and the report shrinks by half.",
+"verbose|adj":"The manual is so verbose nobody finishes page one.",
+"verbosity|n":"His verbosity turned a memo into a manifesto."},
+"graphein":{
+"graphology|n":"Graphology claims your loops and slants reveal character.",
+"graphological|adj":"The consultant offered a graphological reading of the note.",
+"graphologist|n":"A graphologist testified about the forged signature.",
+"calligraphy|n":"The invitations were addressed in gold calligraphy.",
+"calligrapher|n":"A calligrapher lettered each diploma by hand.",
+"calligraphic|adj":"The menu's calligraphic script was lovely but unreadable.",
+"cacography|n":"His cacography made the pharmacist call to double-check.",
+"cacographer|n":"Our doctor is a famous cacographer — nobody reads his notes.",
+"cacographic|adj":"The ransom note was cacographic, scrawled and misspelled.",
+"chirography|n":"Before typewriters, clerks were prized for fine chirography.",
+"chirographer|n":"The old chirographer copied deeds in perfect script.",
+"chirographic|adj":"The archive preserves chirographic records from 1700.",
+"photograph|n":"One photograph of the bridge made her career.",
+"phonograph|n":"The phonograph crackled out a waltz from 1925.",
+"telegraph|n":"News of the gold strike raced east by telegraph.",
+"cardiograph|n":"The cardiograph traced each beat in thin blue ink.",
+"biography|n":"Her biography of the senator took nine years to write."},
+"scribo, scriptus":{
+"describe|v":"Describe the suspect as precisely as you can.",
+"description|n":"The description matched the missing painting exactly.",
+"proscribe|v":"League rules proscribe betting by players.",
+"proscription|n":"The proscription against smoking is strictly enforced.",
+"subscribe|v":"I subscribe to two papers and read neither.",
+"inscribe|v":"They inscribed her name on the winner's cup.",
+"manuscript|n":"The novel's manuscript was rejected fourteen times.",
+"postscript|n":"In a postscript she added the real reason for writing."},
+"onyma":{
+"synonym|n":"Big and large are near-perfect synonyms.",
+"synonymous|adj":"His name became synonymous with reliability.",
+"antonym|n":"Generous is the antonym of stingy.",
+"antonymous|adj":"Hot and cold are antonymous by definition.",
+"homonym|n":"Bat the animal and bat the club are homonyms.",
+"homonymous|adj":"Homonymous words trip up every spelling checker.",
+"homophone|n":"Their, there, and they're are classic homophones.",
+"homophonous|adj":"Flour and flower are homophonous but unrelated."},
+"platys":{
+"platitude|n":"The coach offered platitudes when we needed a plan.",
+"platitudinous|adj":"The speech was platitudinous — every line a greeting card.",
+"cliché|n":"Avoid like the plague is itself a cliché.",
+"bromide|n":"Time heals all wounds is a comforting bromide.",
+"bromidic|adj":"His bromidic advice could have come from a fortune cookie."},
+"moros":{
+"sophomore|n":"As a sophomore she already led the debate team.",
+"sophomoric|adj":"The prank was sophomoric but harmless."},
+"animus":{
+"magnanimous|adj":"The champion was magnanimous, praising her opponent warmly.",
+"magnanimity|n":"With rare magnanimity, he forgave the debt entirely.",
+"pusillanimous|adj":"It was pusillanimous to blame the intern for his own error.",
+"pusillanimity|n":"History remembers the general's pusillanimity at the pass.",
+"unanimous|adj":"The jury returned a unanimous verdict in an hour.",
+"unanimity|n":"For once the committee acted with complete unanimity.",
+"equanimity|n":"She received both praise and abuse with equal equanimity.",
+"animosity|n":"Years of animosity dissolved at the reunion.",
+"animus|n":"His animus against the press was obvious in every answer."},
+"psyche":{
+"psyche|n":"Defeat left a deep scar on the team's psyche.",
+"psychic|n/adj":"The psychic claimed the ring was in the garden — it was.",
+"psychosomatic|adj":"Her headaches were psychosomatic, gone after the exams.",
+"psychopath|n":"The novel's charming narrator is quietly a psychopath.",
+"psychopathic|adj":"The court weighed evidence of psychopathic detachment.",
+"psychopathy|n":"Psychopathy involves shallow emotion and absent remorse.",
+"psychosis|n":"Sleep deprivation can trigger temporary psychosis.",
+"psychotic|n/adj":"He suffered a brief psychotic episode under stress.",
+"psychiatrist|n":"The psychiatrist adjusted her medication carefully.",
+"psychiatry|n":"Modern psychiatry blends therapy with neuroscience.",
+"psychiatric|adj":"He was transferred to the psychiatric ward for observation.",
+"psychology|n":"She studied the psychology of habit formation.",
+"psychologist|n":"A sports psychologist works on the team's focus.",
+"psychological|adj":"The thriller's tension is purely psychological.",
+"psychoanalysis|n":"Freud's psychoanalysis put the couch in the clinic.",
+"psychoanalyst|n":"The psychoanalyst listened for what he did not say.",
+"psychoanalytic|adj":"She wrote a psychoanalytic reading of the fairy tale.",
+"psychogenic|adj":"The tremor was psychogenic, with no neural damage.",
+"psychotherapy|n":"Months of psychotherapy eased his panic attacks.",
+"psychotherapist|n":"Her psychotherapist assigned one brave act per week.",
+"psychotherapeutic|adj":"Group sessions had a real psychotherapeutic effect."},
+"pathos":{
+"pathetic|adj":"The stray's pathetic whimper melted every heart.",
+"pathology|n":"The biopsy went to pathology for analysis.",
+"pathological|adj":"He is a pathological liar — he lies without need.",
+"pathologist|n":"The pathologist confirmed the tumor was benign.",
+"sympathy|n":"Cards of sympathy filled the family's mailbox.",
+"sympathise|v":"I sympathise, but the deadline stands.",
+"sympathetic|adj":"A sympathetic nurse explained everything twice.",
+"empathy|n":"Great designers have empathy for frustrated users.",
+"empathise|v":"Having failed too, she could empathise with the loser.",
+"empathetic|adj":"An empathetic listener hears what hurts, not just words.",
+"empathic|adj":"His empathic accuracy made him a natural counselor.",
+"telepathy|n":"The twins joke that they communicate by telepathy.",
+"telepathic|adj":"After thirty years they seem telepathic at bridge.",
+"antipathy|n":"Her antipathy to meetings is well documented.",
+"antipathetic|adj":"The two chemists were antipathetic from first handshake.",
+"apathy|n":"Voter apathy handed the election to a tiny turnout.",
+"apathetic|adj":"He grew apathetic, missing lectures for weeks."},
+"ego":{
+"egoist|n":"An egoist assumes even the weather concerns him.",
+"egotist|n":"The egotist retold his own touchdown at every dinner.",
+"egocentric|n/adj":"Toddlers are naturally egocentric — the world orbits them.",
+"egomaniac|n":"The director became an egomaniac after one hit film.",
+"egomaniacal|adj":"His egomaniacal demands emptied the studio.",
+"alter ego|n":"Clark Kent is Superman's mild-mannered alter ego."},
+"miser":{
+"miser|n":"The miser kept millions but repaired his shoes with tape.",
+"miserly|adj":"He was miserly with praise and generous with criticism.",
+"misery|n":"The flood left the valley in prolonged misery.",
+"miserable|adj":"Wet boots made the whole hike miserable.",
+"commiserate|v":"After the layoff, coworkers met to commiserate over coffee.",
+"commiseration|n":"She sent a note of genuine commiseration."},
+"doleo":{
+"dolor|n":"The requiem gave voice to the town's dolor.",
+"dolorous|adj":"A dolorous bell tolled across the harbor.",
+"doleful|adj":"The basset hound wore its usual doleful look.",
+"condole|v":"Neighbors came to condole with the widow.",
+"condolence|n":"The embassy opened a book of condolence."},
+"trepido":{
+"trepidation|n":"With some trepidation, she opened the exam results.",
+"intrepid|adj":"The intrepid reporter filed from inside the war zone.",
+"intrepidity|n":"The medal cited his intrepidity under fire."},
+"stoa":{
+"stoical|adj":"He was stoical through the chemo, joking with nurses.",
+"stoicism|n":"Her stoicism cracked only at the airport farewell."},
+"nostos":{
+"nostalgia|n":"The vinyl crackle hit him with sudden nostalgia."},
+"intimus":{
+"intimate|adj":"They held an intimate wedding — twelve guests, one cellist.",
+"intimacy|n":"Long letters built an intimacy that distance couldn't break.",
+"intimate|v":"She intimated that the CEO might resign soon.",
+"intimation|n":"He gave no intimation of the storm coming at work."},
+"queror":{
+"querulous|adj":"A querulous passenger complained about every stop."},
+"plac":{
+"placation|n":"The free dessert was pure placation after the long wait.",
+"placative|adj":"He raised both hands in a placative gesture.",
+"placatory|adj":"Her placatory tone calmed the furious client.",
+"placable|adj":"Luckily the judge proved placable after the apology.",
+"placability|n":"His placability made him easy to negotiate with.",
+"implacable|adj":"The rebels faced an implacable enemy of winter itself.",
+"implacability|n":"The feud survived on the implacability of both houses.",
+"placid|adj":"The lake lay placid under the morning mist.",
+"placidity|n":"Nothing disturbed the cow's monumental placidity.",
+"complacent|adj":"One good quarter made the team dangerously complacent.",
+"complacence|n":"Their complacence lasted until the recall notice.",
+"complacency|n":"Complacency, not competition, killed the old firm."},
+"titillare":{
+"titillate|v":"The trailer was cut to titillate, promising more than it had.",
+"titillation|n":"The gossip column exists purely for titillation."},
+"acuo":{
+"acumen|n":"Her business acumen turned one cart into a chain.",
+"acute|adj":"An acute observer noticed the forged brushstrokes.",
+"acuity|n":"Pilots need excellent visual acuity.",
+"acuteness|n":"The acuteness of his hearing amazed the audiologist."},
+"odyne":{
+"anodyne|n/adj":"The show is pleasant, anodyne viewing — nothing to argue about."},
+"derma":{
+"dermatology|n":"She matched into dermatology, the most competitive residency.",
+"dermatological|adj":"The cream passed every dermatological test.",
+"dermatologist|n":"A dermatologist froze the wart off in seconds.",
+"dermatitis|n":"The new detergent gave him contact dermatitis.",
+"hypodermic|adj/n":"The nurse prepared a hypodermic needle for the vaccine.",
+"epidermis|n":"Sunscreen protects the epidermis from UV damage.",
+"pachyderm|n":"The zoo's oldest pachyderm loves watermelon.",
+"taxidermy|n":"The lodge was decorated with questionable taxidermy.",
+"taxidermist|n":"The taxidermist restored the museum's century-old owl."},
+"obstetrix":{
+"obstetrician|n":"Her obstetrician scheduled the delivery for Tuesday.",
+"obstetrics|n":"He chose obstetrics for the joy of first cries.",
+"obstetric|adj":"The rural clinic finally got an obstetric unit."},
+"paidos":{
+"pediatrician|n":"The pediatrician measured her against the giraffe chart.",
+"pediatrics|n":"Pediatrics requires treating the parents too.",
+"pediatric|adj":"The hospital opened a pediatric wing with murals.",
+"pedagogue|n":"He was a born pedagogue, explaining everything twice as clearly.",
+"pedagogy|n":"Her pedagogy relied on questions, never lectures.",
+"pedagogical|adj":"Homework has real pedagogical value when it's short.",
+"pedodontist|n":"The pedodontist keeps toys beside the dental chair.",
+"pedodontia|n":"Pedodontia focuses on baby teeth and brave stickers.",
+"pedodontic|adj":"She runs a cheerful pedodontic practice."},
+"geras":{
+"geriatrics|n":"An aging nation needs more doctors in geriatrics.",
+"geriatrician|n":"The geriatrician reviewed all nine of his prescriptions.",
+"geriatric|adj":"The geriatric ward organizes chess afternoons."},
+"geron":{
+"gerontology|n":"Gerontology asks why some centenarians stay sharp.",
+"gerontological|adj":"The gerontological study followed nuns for decades.",
+"gerontologist|n":"The gerontologist prescribed purpose as much as pills."},
+"iatreia":{
+"podiatrist|n":"The podiatrist blamed my knee pain on flat arches.",
+"podiatry|n":"Marathon season keeps podiatry clinics busy.",
+"podiatric|adj":"He needed minor podiatric surgery on one toe."},
+"kardia":{
+"cardiac|adj":"The gym requires a cardiac screening after fifty.",
+"cardiology|n":"She was referred to cardiology for the murmur.",
+"cardiological|adj":"The conference reviewed new cardiological imaging.",
+"cardiologist|n":"Her cardiologist cleared her for the climb.",
+"cardialgia|n":"He described a burning cardialgia after spicy meals.",
+"cardiogram|n":"The cardiogram showed a perfectly steady rhythm.",
+"cardiograph|n":"The old cardiograph still draws its faithful line."},
+"neuron":{
+"neurology|n":"Migraines finally sent her to neurology.",
+"neurologist|n":"The neurologist tapped my knee and watched the kick.",
+"neurological|adj":"The dizziness had a neurological cause, not an ear one.",
+"neuralgia|n":"Cold wind triggers his facial neuralgia.",
+"neuritis|n":"Neuritis left her fingertips tingling for weeks.",
+"neurosis|n":"His tidy-desk neurosis amused the whole office.",
+"neurotic|n/adj":"She's neurotic about backups — three copies, two clouds."},
+"osteon":{
+"osteopathy|n":"He swears osteopathy fixed his sailing shoulder.",
+"osteopath|n":"The osteopath worked slowly along the spine.",
+"osteopathic|adj":"She trained at an osteopathic medical school."},
+"odontos":{
+"orthodontist|n":"The orthodontist promised the braces would come off by prom.",
+"orthodontia|n":"Two kids in orthodontia is a second mortgage.",
+"orthodontic|adj":"Clear orthodontic aligners replaced metal brackets.",
+"periodontist|n":"My dentist sent me to a periodontist for the gum recession.",
+"periodontia|n":"Flossing is the cheapest insurance in periodontia.",
+"periodontic|adj":"He needed periodontic surgery on the lower gums.",
+"endodontist|n":"The endodontist finished the root canal in one visit.",
+"endodontia|n":"Endodontia saves teeth that once were pulled.",
+"endodontic|adj":"Endodontic work is painless now, honestly.",
+"exodontist|n":"The exodontist removed all four wisdom teeth.",
+"exodontia|n":"Exodontia was the whole of frontier dentistry.",
+"exodontic|adj":"It was a simple exodontic case — one loose molar.",
+"odontalgia|n":"Clove oil is an old remedy for odontalgia."},
+"orthos":{
+"orthopedist|n":"The orthopedist rebuilt her torn ACL.",
+"orthopedics|n":"Ski towns keep orthopedics departments thriving.",
+"orthopedic|adj":"He sleeps on an orthopedic mattress for his back."},
+"tome":{
+"appendectomy|n":"Her appendectomy scar is barely visible now.",
+"tonsillectomy|n":"After the tonsillectomy he ate ice cream for a week.",
+"mastectomy|n":"She chose a mastectomy and never looked back.",
+"hysterectomy|n":"The surgeon explained alternatives to hysterectomy.",
+"prostatectomy|n":"Robotic prostatectomy shortens recovery time.",
+"atom|n":"Splitting the atom changed politics forever.",
+"atomic|adj":"The clock keeps atomic time, losing nothing in a million years.",
+"anatomy|n":"First-year students meet anatomy in the cadaver lab.",
+"anatomical|adj":"The sketchbook was full of anatomical studies of hands.",
+"tome|n":"He lugged a thousand-page tome on Byzantium to the beach.",
+"dichotomy|n":"The film explores the dichotomy between duty and desire.",
+"dichotomous|adj":"Real opinion is rarely as dichotomous as polls suggest.",
+"dichotomise|v":"Pundits dichotomise every issue into us versus them.",
+"epitome|n":"That tiny café is the epitome of Parisian charm.",
+"epitomise|v":"Her calm under fire epitomised the airline's training.",
+"entomology|n":"A childhood ant farm led him into entomology.",
+"entomological|adj":"The museum's entomological drawers hold a million beetles.",
+"insect|n":"An insect's body comes neatly cut into three segments.",
+"vivisection|n":"Victorian scientists defended vivisection; critics never did."},
+"chondros":{
+"hypochondria|n":"Medical school famously triggers temporary hypochondria.",
+"hypochondriac|n":"The hypochondriac kept a thermometer in every room.",
+"hypochondriacal|adj":"His hypochondriacal searches always ended at rare diseases."},
+"hypos / hyper":{
+"hypothyroid|adj":"Fatigue and chill led to a hypothyroid diagnosis.",
+"hypotension|n":"She stood too fast and her hypotension dimmed the room.",
+"hypotensive|adj":"The patient was hypotensive after losing blood.",
+"hyperthyroidism|n":"Hyperthyroidism kept his heart racing at rest.",
+"hypertension|n":"Salt and stress fed his hypertension.",
+"hypertensive|adj":"Hypertensive patients monitor pressure at home."},
+"internus":{
+"internist|n":"Her internist coordinates all the specialists.",
+"intern|n":"The intern survived a thirty-hour shift on coffee."},
+"metron":{
+"thermometer|n":"The thermometer read 41 degrees in the shade.",
+"barometer|n":"A falling barometer warned the sailors early.",
+"barometric|adj":"Barometric pressure drops before the storm arrives.",
+"sphygmomanometer|n":"The nurse wrapped the sphygmomanometer around my arm.",
+"metric|adj":"The recipe is metric — grams, not cups."},
+"pedis":{
+"pedal|n":"Her foot found the brake pedal just in time.",
+"pedestal|n":"The statue's pedestal bears a single word: Courage.",
+"pedestrian|n/adj":"A pedestrian waved us through the crosswalk."},
+"pous, podos":{
+"octopus|n":"The octopus unscrewed the jar from the inside.",
+"platypus|n":"The platypus lays eggs yet nurses its young.",
+"podium|n":"She gripped the podium and began her speech.",
+"tripod|n":"He steadied the camera on a travel tripod.",
+"chiropodist|n":"The chiropodist treated the runner's blistered feet.",
+"chiropody|n":"The clinic offers chiropody for diabetic patients."},
+"cheir":{
+"chiropractor|n":"The chiropractor cracked his back with a practiced twist.",
+"chiropractic|n":"She swears by chiropractic for her desk-job neck.",
+"chiromancy|n":"The fair's fortune teller offered chiromancy for five dollars.",
+"chiromancer|n":"The chiromancer traced my palm's broken life line.",
+"chiromantic|adj":"The pamphlet explained basic chiromantic symbols."},
+"venter, ventris":{
+"ventral|adj":"The shark's ventral side flashed white as it turned.",
+"ventricle|n":"The left ventricle does the heavy pumping.",
+"ventricular|adj":"The monitor caught a brief ventricular flutter."},
+"dorsum":{
+"dorsal|adj":"A dorsal fin sliced the calm bay water.",
+"endorse|v":"Three former rivals endorsed her campaign.",
+"endorsement|n":"The sneaker endorsement paid more than his salary."},
+"auris":{
+"auricle|n":"The outer auricle funnels sound toward the eardrum.",
+"auricular|adj":"The witness gave auricular evidence — he only heard it."},
+"cilium":{
+"supercilious|adj":"The sommelier's supercilious sniff said everything."},
+"caput, capitis":{
+"captain|n":"The captain went down the line shaking every hand.",
+"capital|n/adj":"They moved the capital inland a century ago.",
+"decapitate|v":"One storm decapitated every tulip in the border.",
+"decapitation|n":"The revolution is remembered for its decapitations.",
+"recapitulate|v":"Let me recapitulate the three action items.",
+"recapitulation|n":"The lecture ended with a crisp recapitulation.",
+"recapitulatory|adj":"She added a recapitulatory slide for latecomers.",
+"capitulate|v":"The garrison capitulated after a week without water.",
+"capitulation|n":"Critics called the settlement a capitulation."},
+"nervus":{
+"enervate|v":"August heat enervates the whole city by noon.",
+"enervation|n":"Jet lag left her in a fog of enervation."},
+"anthropos":{
+"anthropology|n":"Fieldwork in anthropology meant two years in the highlands.",
+"anthropological|adj":"She took an anthropological view of office rituals.",
+"anthropologist|n":"The anthropologist learned the language before asking questions.",
+"anthropocentric|adj":"Climate writing is often too anthropocentric, critics say.",
+"anthropocentrism|n":"Deep ecology rejects simple anthropocentrism.",
+"anthropocentricity|n":"The zoo's design shows a certain anthropocentricity.",
+"philanthropy|n":"Her philanthropy built three rural libraries.",
+"philanthropist|n":"An anonymous philanthropist paid every layaway balance.",
+"philanthropic|adj":"The firm's philanthropic arm funds coding camps."},
+"demos":{
+"demagogue|n":"The demagogue offered villains instead of solutions.",
+"demagoguery|n":"The debate sank into pure demagoguery by round two.",
+"demagogic|adj":"His demagogic slogans fit neatly on a hat."},
+"socius":{
+"sociology|n":"Sociology examines why neighborhoods rise and fall.",
+"sociologist|n":"The sociologist embedded with night-shift workers.",
+"sociological|adj":"The riot had sociological roots older than the spark.",
+"asocial|adj":"He's not rude, just asocial — he recharges alone.",
+"antisocial|adj":"Vandalism is antisocial by definition."},
+"urbs":{
+"urban|adj":"Urban foxes have learned the garbage schedule.",
+"urbane|adj":"The urbane ambassador told jokes in four languages.",
+"urbanity|n":"He wore his urbanity lightly, even in the village.",
+"suburb|n":"They traded downtown noise for a leafy suburb.",
+"suburban|adj":"Suburban lawns drink a shocking share of water.",
+"suburbia|n":"The sitcom gently mocks the rituals of suburbia.",
+"suburbanite|n":"A true suburbanite measures life in commutes.",
+"exurb|n":"Remote work pushed buyers into the distant exurbs.",
+"exurban|adj":"Exurban counties grew fastest in the census.",
+"exurbia|n":"Exurbia begins where the sidewalks end.",
+"exurbanite|n":"The exurbanite drives forty minutes for groceries.",
+"interurban|adj":"An interurban rail line once linked the mill towns.",
+"intraurban|adj":"Bike lanes improved intraurban travel dramatically."},
+"rus, ruris":{
+"rural|adj":"Rural clinics struggle to keep young doctors.",
+"rustic|adj":"The cabin was rustic — no plumbing, endless charm.",
+"rusticity|n":"City guests found the farm's rusticity romantic for a weekend.",
+"rusticate|v":"He dreams of rusticating to a cottage with chickens.",
+"rustication|n":"Her rustication lasted one winter without Wi-Fi."},
+"dexter":{
+"dexterous|adj":"The surgeon's dexterous hands tied knots smaller than rice.",
+"dexterity|n":"Video games actually improved his manual dexterity.",
+"ambidextrous|adj":"The ambidextrous pitcher warmed up both arms.",
+"adroit|adj":"Her adroit answer defused the hostile question.",
+"adroitness|n":"He handled the merger with surprising adroitness."},
+"sinister":{
+"sinister|adj":"A sinister silence hung over the abandoned dock.",
+"gauche|adj":"Asking her salary at dinner was hopelessly gauche.",
+"gaucherie|n":"He cringed at the memory of his teenage gaucherie."},
+"asketes":{
+"ascetic|n/adj":"The ascetic slept on boards and owned one bowl.",
+"asceticism|n":"His asceticism extended even to refusing chairs."},
+"Martinet (Fr. general)":{
+"martinet|n":"The new manager was a martinet about time sheets.",
+"martinetish|adj":"His martinetish inspections checked sock color.",
+"martinetism|n":"Morale sank under the sergeant's petty martinetism."},
+"Chauvin (N. Chauvin)":{
+"chauvinist|n":"A national chauvinist sees defeat as always someone's treason.",
+"chauvinistic|adj":"The pub grew chauvinistic on international match nights.",
+"chauvinism|n":"Tech chauvinism assumes every problem needs an app."},
+"vir":{
+"virago|n":"The play's virago berates senators and stevedores alike.",
+"termagant|n":"He wrote his mother-in-law as a stage termagant, unfairly.",
+"harridan|n":"The columnist was caricatured as a scolding harridan."},
+"dilettare (It.)":{
+"dilettante|n":"A dilettante in wine, he owned openers but no cellar.",
+"dilettantish|adj":"The review dismissed the album as dilettantish dabbling.",
+"dilettantism|n":"Serious critics smelled dilettantism in the exhibit.",
+"tyro|n":"The chess club pairs each tyro with a patient veteran.",
+"virtuoso|n":"The virtuoso played the encore with one hand."},
+"avunculus":{
+"avuncular|adj":"The anchor's avuncular manner calmed election night."},
+"vicarius":{
+"vicarious|adj":"Parents live vicarious victories through Little League."},
+"grex, gregis":{
+"gregarious|adj":"Gregarious by nature, she knew every neighbor by name.",
+"gregariousness|n":"His gregariousness made the hostel feel like a reunion.",
+"egregious|adj":"The referee missed an egregious foul at midfield.",
+"egregiousness|n":"The egregiousness of the overcharge stunned the auditor.",
+"aggregate|v/n":"The site aggregates reviews from forty sources.",
+"aggregation|n":"The report is an aggregation of five surveys.",
+"congregate|v":"Fans congregate at the fountain before every match.",
+"congregation|n":"The congregation sang the last hymn unaccompanied.",
+"segregate|v":"The recycling plant segregates glass from plastic.",
+"segregation|n":"The museum documents the era of legal segregation."},
+"eikon":{
+"iconoclast|n":"The chef is an iconoclast who banned tasting menus.",
+"iconoclasm|n":"Her iconoclasm made every faculty meeting lively.",
+"iconoclastic|adj":"The iconoclastic essay attacked five sacred theories."},
+"pater, patris":{
+"paternal|adj":"He took a paternal interest in the new hires.",
+"paternity|n":"The court ordered a paternity test.",
+"paternalism|n":"The company's paternalism included approved lunch menus.",
+"paternalistic|adj":"The policy felt paternalistic to seasoned staff.",
+"patron|n":"A wealthy patron funded the orchestra's tour.",
+"patriotic|adj":"The square filled with patriotic bunting in July.",
+"patrimony|n":"The vineyard was his patrimony, six generations old.",
+"patronymic|n":"Ivanovich is a patronymic meaning son of Ivan.",
+"patriarch|n":"The patriarch still carved the roast at ninety.",
+"patriarchy|n":"The novel quietly dismantles the patriarchy from within.",
+"patriarchal|adj":"The firm kept a patriarchal chain of command.",
+"patricide|n":"The tragedy turns on an unwitting patricide.",
+"patricidal|adj":"The prince wrestled with patricidal thoughts."},
+"mater, matris":{
+"maternal|adj":"Her maternal grandmother taught her to sail.",
+"maternity|n":"The startup finally added paid maternity leave.",
+"matron|n":"The ward matron ran visiting hours like a border crossing.",
+"matronly|adj":"She dressed matronly for court, all pearls and wool.",
+"alma mater|n":"He donates yearly to his alma mater's scholarship fund.",
+"matrimony|n":"They entered matrimony on a windy clifftop.",
+"matrimonial|adj":"The lawyer handled only matrimonial disputes.",
+"matriarch|n":"The matriarch settled family feuds over Sunday dinner.",
+"matriarchy|n":"The island society functioned as a working matriarchy.",
+"matricide|n":"Orestes' matricide haunts the entire trilogy.",
+"matricidal|adj":"The myth's matricidal act demands divine judgment."},
+"frater, fratris":{
+"fraternal|adj":"They are fraternal twins — nothing alike.",
+"fraternity|n":"His fraternity organizes a winter coat drive.",
+"fraternise|v":"Officers were forbidden to fraternise with recruits.",
+"fraternisation|n":"The handbook has a whole page on fraternisation.",
+"fratricide|n":"The civil war set brother against brother — fratricide at scale.",
+"fratricidal|adj":"The succession sparked a fratricidal feud."},
+"soror":{
+"sorority|n":"Her sorority raised ten thousand for the shelter.",
+"sororicide|n":"The ballad ends in jealousy and sororicide.",
+"sororicidal|adj":"The folktale's sororicidal envy chills every telling."},
+"uxor":{
+"uxorious|adj":"He was so uxorious he canceled poker for anniversary month.",
+"uxoriousness|n":"Friends teased him about his cheerful uxoriousness.",
+"uxorial|adj":"The portrait captured a calm uxorial pride.",
+"uxoricide|n":"The detective reopened the cold uxoricide case.",
+"uxoricidal|adj":"The opera's uxoricidal count meets fitting ruin."},
+"maritus":{
+"marital|adj":"They sought counseling for marital problems.",
+"premarital|adj":"The pastor required premarital counseling sessions.",
+"extramarital|adj":"The memoir admits an extramarital affair.",
+"mariticide|n":"The trial was the county's first mariticide in decades.",
+"mariticidal|adj":"The thriller hinges on a mariticidal plot."},
+"rex, regis":{
+"regal|adj":"The swan crossed the pond with regal indifference.",
+"regality|n":"Even in exile she kept an air of regality.",
+"regalia|n":"The chancellor wore full academic regalia.",
+"tyrannosaurus rex|n":"The museum's tyrannosaurus rex is nicknamed Sue.",
+"regicide|n":"The conspirators were executed for regicide.",
+"regicidal|adj":"The pamphlet was condemned as regicidal propaganda."},
+"gamos":{
+"monogamy|n":"Swans are a favorite symbol of monogamy.",
+"monogamous|adj":"The species is strictly monogamous for life.",
+"monogamist|n":"A serial monogamist, he was never single a week.",
+"bigamy|n":"He was arrested for bigamy in two counties at once.",
+"bigamous|adj":"The court annulled the bigamous marriage.",
+"bigamist|n":"The bigamist kept two calendars and no conscience.",
+"polygamy|n":"The documentary examines polygamy in the old territory.",
+"polygamous|adj":"The sect openly practiced polygamous marriage.",
+"polygamist|n":"The polygamist patriarch had fourteen households.",
+"polygyny|n":"Polygyny — one husband, several wives — is the commoner form.",
+"polygynous|adj":"Elephant seals are fiercely polygynous.",
+"polygynist|n":"The polygynist chief hosted an enormous compound.",
+"polyandry|n":"Himalayan polyandry once kept farms undivided.",
+"polyandrous|adj":"A few polyandrous societies survive in the highlands.",
+"polyandrist|n":"The anthropologist interviewed a polyandrist and her two husbands."},
+"gyne":{
+"gynecology|n":"She practices gynecology at the women's hospital.",
+"gynecological|adj":"The clinic offers free gynecological screenings.",
+"gynecologist|n":"Her gynecologist recommended the earlier scan.",
+"androgynous|adj":"The model's androgynous look suited both campaigns.",
+"androgyne|n":"The novel's narrator is a graceful androgyne.",
+"androgyny|n":"Rock stars made androgyny mainstream in the seventies.",
+"gynandrous|adj":"Some orchids are gynandrous, fusing both organs in one column.",
+"gynandry|n":"The biology text illustrates gynandry in orchids."},
+"Hermes + Aphrodite":{
+"hermaphrodite|n":"The earthworm is a true hermaphrodite.",
+"hermaphroditic|adj":"Many snails are hermaphroditic breeders.",
+"hermaphroditism|n":"Hermaphroditism is common among flowering plants."},
+"philein":{
+"philosophy|n":"Her philosophy fits on a sticky note: be useful.",
+"Philadelphia|n":"Philadelphia was named for brotherly love.",
+"philharmonic|adj":"The philharmonic season opens with Mahler.",
+"philology|n":"Philology traces a word through a thousand years.",
+"philological|adj":"The footnote settles a philological dispute.",
+"philander|v":"He philandered his way out of a good marriage.",
+"philanderer|n":"The philanderer's diary sank him in court.",
+"philter|n":"The witch sold philters guaranteed until moonrise.",
+"bibliophile|n":"A true bibliophile, she smells books before buying."},
+"misein":{
+"misanthrope|n":"The misanthrope moved to a cabin with no road.",
+"misanthropic|adj":"Losing the lawsuit left him briefly misanthropic.",
+"misanthropy|n":"His misanthropy softened around dogs and children.",
+"misogynist|n":"The trial exposed the executive as a misogynist.",
+"misogynous|adj":"The lyrics were criticized as misogynous.",
+"misogyny|n":"The report documented casual misogyny in the ranks.",
+"misandry|n":"The panel debated whether the satire crossed into misandry.",
+"misandrous|adj":"Critics called the novel misandrous; fans called it honest.",
+"misandrist|n":"The columnist denied being a misandrist.",
+"misogamist|n":"A cheerful misogamist, he toasted at weddings he'd never copy."},
+"adulari":{
+"adulate|v":"Fans adulate the striker as if he never missed.",
+"adulation|n":"The rookie handled the adulation with grace.",
+"adulatory|adj":"The adulatory profile read like a press release."},
+"sykon":{
+"sycophant|n":"Every court collects sycophants around power.",
+"sycophancy|n":"Promotion by sycophancy hollowed out the team.",
+"sycophantic|adj":"His sycophantic laughter preceded every boss's joke.",
+"diaphanous|adj":"Diaphanous curtains let the harbor light through."},
+"cide (caedo)":{
+"suicide|n":"The hotline averted another suicide that night.",
+"suicidal|adj":"Passing on a blind curve is simply suicidal.",
+"homicide|n":"Detectives from homicide sealed the scene.",
+"homicidal|adj":"The defendant showed no homicidal intent, experts said.",
+"manslaughter|n":"The charge was reduced to involuntary manslaughter.",
+"infanticide|n":"The historian studied famine-era infanticide.",
+"infanticidal|adj":"Some primates show infanticidal behavior under stress.",
+"genocide|n":"The tribunal prosecuted architects of the genocide.",
+"genocidal|adj":"The regime's genocidal plans were meticulously filed.",
+"parricide|n":"The saga begins with an accidental parricide.",
+"parricidal|adj":"The parricidal plot fails in the final act."},
+"cado":{
+"cadaver|n":"Medical students name their cadaver out of respect.",
+"cadaverous|adj":"Weeks of fever left him pale and cadaverous.",
+"decadent|adj":"The dessert was decadent — four layers of chocolate.",
+"decadence|n":"Historians date the empire's decadence to that peace."},
+"mania":{
+"monomania|n":"Ahab's monomania drags the whole ship down.",
+"monomaniac|n":"He's a monomaniac about lawn stripes.",
+"monomaniacal|adj":"Her monomaniacal focus produced the vaccine and cost her sleep.",
+"dipsomania|n":"Victorian doctors treated dipsomania with rest cures.",
+"dipsomaniac|n":"The novel's dipsomaniac uncle hides bottles in books.",
+"dipsomaniacal|adj":"His dipsomaniacal spirals always began at reunions.",
+"kleptomania|n":"Kleptomania is compulsion, not need — she stole spoons.",
+"kleptomaniac|n":"The kleptomaniac returned everything with apology notes.",
+"kleptomaniacal|adj":"Her kleptomaniacal urges spiked under stress.",
+"pyromania|n":"Investigators suspected pyromania behind the string of fires.",
+"pyromaniac|n":"The pyromaniac lingered to watch the engines arrive.",
+"pyromaniacal|adj":"His pyromaniacal fascination started with matchbooks.",
+"megalomania|n":"The bunker's gold taps testified to his megalomania.",
+"megalomaniac|n":"Only a megalomaniac renames a city after himself.",
+"megalomaniacal|adj":"The CEO's megalomaniacal tower half-emptied the treasury.",
+"nymphomania|n":"The Victorian diagnosis of nymphomania says more about the doctors.",
+"nymphomaniac|n":"The play scandalized critics with its nymphomaniac heroine.",
+"nymphomaniacal|adj":"The tabloid tossed around nymphomaniacal as a slur.",
+"andromania|n":"The old text lists andromania among its invented ailments.",
+"andromaniac|n":"The satire's andromaniac countess collects suitors like stamps.",
+"andromaniacal|adj":"Her andromaniacal reputation was pure gossip.",
+"satyromania|n":"Clinicians once labeled male hypersexuality satyromania.",
+"satyromaniac|n":"The clinic's records describe a self-declared satyromaniac.",
+"satyromaniacal|adj":"His satyromaniacal boasting bored even the barflies.",
+"satyriasis|n":"Satyriasis is the male counterpart of nymphomania."},
+"phobia":{
+"claustrophobia|n":"Claustrophobia kept her off the crowded elevator.",
+"claustrophobe|n":"A claustrophobe should skip the submarine tour.",
+"claustrophobic|adj":"The MRI tube feels claustrophobic even to the calm.",
+"agoraphobia|n":"Agoraphobia shrank his world to two safe rooms.",
+"agoraphobe|n":"Delivery apps made life easier for the agoraphobe.",
+"agoraphobic|adj":"She grew agoraphobic after the crowd crush.",
+"acrophobia|n":"Acrophobia ended his rooftop-bar phase instantly.",
+"acrophobe|n":"The acrophobe took the stairs down all forty floors.",
+"acrophobic|adj":"He's too acrophobic for the glass skywalk."},
+"incendo / ardo":{
+"incendiary|n/adj":"The mayor condemned the incendiary pamphlet.",
+"incendiarism|n":"The warehouse fire was ruled incendiarism, not accident.",
+"arson|n":"Investigators found accelerant and declared it arson.",
+"arsonist|n":"The arsonist returned to admire his own fire — and was filmed."},
+"bonus, bene":{
+"bonus|n":"The signing bonus paid off her student loans.",
+"bonbon|n":"She saved the last bonbon for the train ride.",
+"benevolent|adj":"A benevolent stranger paid for the stalled groceries.",
+"benevolence|n":"The fund began as one baker's benevolence.",
+"benign|adj":"The lump was benign — the best word in medicine.",
+"benignity|n":"The old teacher's benignity survived forty years of chalk.",
+"benignant|adj":"She ruled with a benignant firmness.",
+"benignancy|n":"The nurse's benignancy calmed the children's ward.",
+"benediction|n":"The service closed with a quiet benediction.",
+"benedictory|adj":"He raised his glass in a benedictory toast.",
+"beneficent|adj":"A beneficent grant kept the clinic open.",
+"beneficence|n":"Her beneficence was anonymous until the ledger leaked.",
+"benefactor|n":"An unknown benefactor endowed the scholarship.",
+"benefactress|n":"The library's benefactress asked only for a reading room.",
+"benefaction|n":"The museum wing was his final benefaction.",
+"beneficiary|n":"She named her niece sole beneficiary.",
+"benefit|n":"The tax change was a clear benefit to renters.",
+"beneficial|adj":"Morning light is beneficial to the seedlings."},
+"malus, mal":{
+"malign|v/adj":"Rivals maligned her record with cherry-picked stats.",
+"malignity|n":"The letter dripped with barely hidden malignity.",
+"malignant|adj":"The scan found a small malignant growth — caught early.",
+"malignancy|n":"Surgeons removed the malignancy completely.",
+"malady|n":"The mysterious malady swept the port city.",
+"malaise|n":"A gray economic malaise settled over the region.",
+"malicious|adj":"The rumor was malicious and precisely aimed.",
+"malice|n":"He bore no malice, even after the demotion.",
+"maladroit|adj":"His maladroit apology made everything worse.",
+"maladroitness|n":"The rollout's maladroitness became a case study.",
+"malediction|n":"The witch's malediction followed the family for generations.",
+"maledictory|adj":"He muttered something maledictory at the printer.",
+"malevolent|adj":"The portrait's malevolent stare unsettled visitors.",
+"malevolence|n":"The villain radiates cheerful malevolence.",
+"maleficent|adj":"The fable's maleficent fairy curses the christening.",
+"maleficence|n":"Medical ethics begins: avoid maleficence.",
+"malefactor|n":"The malefactor was caught selling the stolen bonds.",
+"malefaction|n":"Each malefaction was neatly logged in his own diary."},
+"pejor":{
+"pejorative|adj":"Bureaucrat is often used in a pejorative sense."},
+"noceo":{
+"innocuous|adj":"The question seemed innocuous but opened old wounds.",
+"innocent|adj":"The appeal proved him innocent after nine years.",
+"noxious|adj":"Noxious fumes forced the plant's evacuation."},
+"castigatus":{
+"castigate|v":"The coach castigated the defense at halftime.",
+"castigation|n":"His public castigation of the board went viral."},
+"corrigo":{
+"incorrigible|adj":"He is an incorrigible punster — meetings suffer.",
+"incorrigibility|n":"Her incorrigibility charmed teachers who should have known better."},
+"clam":{
+"clandestine|adj":"They held clandestine meetings in the archive basement.",
+"surreptitious|adj":"She took a surreptitious photo of the price tag.",
+"surreptitiousness|n":"The surreptitiousness of the edits raised alarms."},
+"vivo":{
+"vivid|adj":"She gave a vivid account of the rescue.",
+"vividness|n":"Decades later, the memory kept its vividness.",
+"vivacious|adj":"The vivacious host kept even strangers laughing.",
+"vivacity|n":"Her vivacity survived three delayed flights.",
+"revive|v":"Paramedics revived the swimmer on the beach.",
+"revival|n":"The theater staged a revival of the 1950s musical.",
+"convivial|adj":"The inn was convivial, all firelight and shared tables.",
+"conviviality|n":"Wine and old stories fueled the evening's conviviality.",
+"viviparous|adj":"Most mammals are viviparous, bearing live young.",
+"joie de vivre|n":"Even in rain, the city radiates joie de vivre.",
+"bon vivant|n":"A famous bon vivant, he knew every chef by name."},
+"vita":{
+"vital|adj":"The bridge is vital to the island's economy.",
+"vitality|n":"The old port regained its vitality after the marathon.",
+"vitamin|n":"Citrus gave sailors the vitamin that beat scurvy.",
+"vitalise|v":"New funding vitalised the dormant research group.",
+"vitalisation|n":"The plan promises vitalisation of the docklands.",
+"revitalise|v":"Murals helped revitalise the old warehouse district.",
+"revitalisation|n":"The station's revitalisation drew shops back downtown.",
+"devitalise|v":"Chronic underfunding devitalised the once-great library.",
+"devitalisation|n":"Critics warned of the devitalisation of rural schools."},
+"bios":{
+"biography|n":"The biography devotes ten chapters to her exile.",
+"autobiography|n":"His autobiography skips the years that matter most.",
+"biopsy|n":"The biopsy came back clear on Friday.",
+"autopsy|n":"The autopsy revealed an undiagnosed heart defect."},
+"ovum":{
+"oval|adj":"The stadium's oval track hosted the trials.",
+"ovoid|adj":"The gallery's ovoid sculpture reflects the whole plaza.",
+"ovary|n":"The scan showed a cyst on the left ovary.",
+"ovarian|adj":"Ovarian screening caught it at stage one.",
+"ovulate|v":"The app estimates when she will ovulate.",
+"ovulation|n":"Ovulation typically occurs mid-cycle.",
+"ovum|n":"A single ovum is released each cycle.",
+"oviparous|adj":"Birds and most reptiles are oviparous."},
+"genesis":{
+"genesis|n":"The memo describes the genesis of the project.",
+"gene|n":"A single gene variant explains the trait.",
+"genetics|n":"Genetics loads the gun; environment pulls the trigger.",
+"genetic|adj":"The condition has a strong genetic component.",
+"geneticist|n":"The geneticist mapped the family's rare mutation.",
+"genealogy|n":"Her genealogy hobby found a pirate ancestor.",
+"genealogical|adj":"The archive digitized its genealogical records.",
+"genealogist|n":"The genealogist untangled two centuries of cousins.",
+"genital|adj":"The pamphlet covers genital health frankly.",
+"congenital|adj":"The murmur was congenital and harmless.",
+"hereditary|adj":"The title is hereditary; the talent was not."},
+"senex":{
+"senile|adj":"He feared going senile more than going broke.",
+"senility|n":"Senility was the old word; dementia is more precise.",
+"senior|adj/n":"Seniors ride the ferry free on weekdays.",
+"seniority|n":"Promotion here follows seniority, not merit.",
+"senate|n":"The senate debated the treaty past midnight.",
+"senescent|adj":"Senescent cells accumulate as tissue ages.",
+"senescence|n":"The lab studies how to slow cellular senescence."},
+"-escere (suffix)":{
+"adolescent|n/adj":"The clinic specializes in adolescent medicine.",
+"convalescent|n/adj":"She spent a convalescent month at her sister's.",
+"obsolescent|adj":"Fax machines are obsolescent, not quite obsolete.",
+"putrescent|adj":"The tide left putrescent seaweed on the sand."},
+"vanesco":{
+"evanesce|v":"Morning fog evanesces as the sun climbs.",
+"evanescent|adj":"Fame that quick is usually evanescent.",
+"evanescence|n":"He photographed the evanescence of soap bubbles."},
+"ephemera":{
+"ephemeral|adj":"Mayflies live famously ephemeral lives."},
+"vegeto":{
+"vegetate|v":"He planned to vegetate all weekend in front of the TV.",
+"vegetation|n":"Dense vegetation hid the temple for centuries."},
+"Animal roots":{
+"bovine|adj":"He chewed with bovine calm through the fire drill.",
+"leonine|adj":"The conductor tossed his leonine mane and began.",
+"canine|adj/n":"The canine unit found the hikers by dusk.",
+"feline|adj":"She crossed the ledge with feline grace.",
+"porcine|adj":"The mayor's porcine appetite fed a dozen cartoons.",
+"vulpine|adj":"The dealer gave a vulpine smile and cut the cards.",
+"ursine|adj":"The wrestler had an ursine build and a gentle voice.",
+"lupine|adj":"A lupine howl answered the train whistle.",
+"equine|adj":"The vet specializes in equine surgery.",
+"piscine|adj":"The swimmer moved with piscine ease underwater."},
+"equus":{
+"equestrian|n/adj":"The equestrian events were held at the old fort.",
+"equestrienne|n":"The circus equestrienne rode two horses at once."},
+"caballus":{
+"cavalier|n/adj":"He was cavalier about deadlines until the audit.",
+"cavalcade|n":"A cavalcade of riders opened the festival.",
+"cavalry|n":"The cavalry crested the hill at first light."},
+"cheval":{
+"chivalry|n":"He held the door and she declared chivalry alive.",
+"chivalrous|adj":"A chivalrous stranger carried the stroller upstairs.",
+"chivalric|adj":"The poem follows the chivalric code exactly."},
+"zoion":{
+"zoology|n":"She switched from botany to zoology for the fieldwork.",
+"zoological|adj":"The zoological society funds tiger conservation.",
+"zodiac|n":"Every diner placemat explains the zodiac.",
+"zodiacal|adj":"The zodiacal signs circle the ancient ceiling."},
+"astron / aster":{
+"astronomy|n":"Backyard astronomy starts with the Moon and patience.",
+"astronomer|n":"The astronomer confirmed the comet from her rooftop.",
+"astronomical|adj":"Repair costs were astronomical after the hail.",
+"astrology|n":"She reads astrology for fun and physics for truth.",
+"astrologer|n":"The astrologer promised a fortunate Thursday.",
+"astrological|adj":"The couple matched astrological charts before the date.",
+"disaster|n":"The dam failure was the decade's worst disaster.",
+"disastrous|adj":"One disastrous quarter erased the year's gains.",
+"asterisk|n":"His record carries an asterisk for the shortened season.",
+"astrophysics|n":"Astrophysics explains why stars shine and die.",
+"astronaut|n":"The astronaut described sunrise every ninety minutes.",
+"cosmonaut|n":"Gagarin, the first cosmonaut, orbited once and landed a legend.",
+"nautical|adj":"The pub's nautical décor includes a real anchor.",
+"nausea|n":"A wave of nausea hit as the ferry rolled."},
+"nomos":{
+"autonomy|n":"The region won autonomy over schools and taxes.",
+"autonomous|adj":"Autonomous shuttles loop the campus at night.",
+"metronome|n":"Practice scales with a metronome at sixty beats."},
+"ge, geo-":{
+"geology|n":"The canyon is a textbook of geology in layers.",
+"geologist|n":"The geologist read the cliff like a diary.",
+"geological|adj":"Continents drift on a geological timescale.",
+"geometry|n":"The bridge's geometry spreads the load outward.",
+"geometrician|n":"An ancient geometrician measured Earth with shadows.",
+"geometric|adj":"The tiles repeat in strict geometric patterns.",
+"geography|n":"Geography blessed the port and cursed the plains.",
+"geographer|n":"The geographer mapped how the delta migrates.",
+"geographic|adj":"The species' geographic range is shrinking north.",
+"George|n":"George means farmer — earth worker — at its Greek root."},
+"botane":{
+"botany|n":"Botany walks turned the park into a classroom.",
+"botanical|adj":"The botanical garden flowers even in February."},
+"kentron":{
+"eccentric|adj/n":"The eccentric millionaire mailed neighbors sonnets.",
+"eccentricity|n":"Wearing sandals to board meetings was his mildest eccentricity."},
+"ergon":{
+"energy|n":"Solar energy now beats coal on price.",
+"erg|n":"An erg is a tiny unit — a fly's push-up, roughly.",
+"synergism|n":"The two drugs show synergism, each boosting the other.",
+"synergy|n":"The merger's promised synergy never materialized."},
+"voro":{
+"voracious|adj":"A voracious reader, she finishes a book a night.",
+"voraciousness|n":"The caterpillar's voraciousness stripped the tomato plants.",
+"carnivorous|adj":"Carnivorous plants lure insects with sweet traps.",
+"carnivore|n":"The lion is the savanna's laziest carnivore.",
+"herbivorous|adj":"Herbivorous dinosaurs grew to absurd sizes.",
+"herbivore|n":"The park reintroduced a large native herbivore.",
+"omnivorous|adj":"Bears are omnivorous — berries, salmon, picnic baskets.",
+"omnivore|n":"The raccoon, a shameless omnivore, opened the cooler."},
+"carnis":{
+"carnal|adj":"The sermon warned against merely carnal appetites.",
+"carnality|n":"The novel contrasts carnality with tenderness.",
+"carnage|n":"The battlefield's carnage sobered even veterans.",
+"carnelian|n":"She wore a carnelian ring the color of embers.",
+"carnival|n":"Carnival fills the streets before Lent empties them.",
+"incarnate|adj":"He played the villain as evil incarnate.",
+"incarnate|v":"The statue incarnates the city's defiance.",
+"reincarnation|n":"He joked that his cat was a tax auditor's reincarnation."},
+"bibo":{
+"bibulous|adj":"A bibulous uncle toasted everything, twice.",
+"imbibe|v":"They imbibed cocoa and gossip by the fire.",
+"bib|n":"The lobster dinner came with a plastic bib."},
+"lechier (OFr.)":{
+"lecher|n":"The play's lecher gets his comeuppance in act three.",
+"lechery|n":"The diary records the court's casual lechery.",
+"lecherous|adj":"A lecherous glance emptied her patience instantly."},
+"libido / lascivia / lubricus":{
+"libidinous|adj":"The poet's libidinous verses scandalized the salon.",
+"lascivious|adj":"The statute bans lascivious material near schools.",
+"lubricious|adj":"Critics called the film lubricious; audiences called it dull.",
+"lubricity|n":"Engineers measure oil by its lubricity; censors, novels.",
+"lubricate|v":"Lubricate the chain and the squeak vanishes."},
+"licere":{
+"license|n":"Her pilot's license took two years of weekends.",
+"licentious|adj":"The colony's licentious reputation was mostly exaggeration.",
+"illicit|adj":"Customs seized a crate of illicit ivory."},
+"lewd / lust (OE)":{
+"lewd|adj":"He was fined for lewd remarks to the jury pool.",
+"lust|n":"Gold lust ruined better men than him.",
+"lustful|adj":"The knight's lustful vow undid his whole quest."},
+"prurio":{
+"prurient|adj":"The tabloid's interest in the case was purely prurient.",
+"prurience|n":"The trial coverage fed public prurience for weeks.",
+"pruritus|n":"The rash brought a maddening pruritus at night.",
+"pruritic|adj":"The cream calmed the pruritic patches."},
+"ambulo":{
+"amble|v":"They ambled along the pier eating chips.",
+"ambulance|n":"The ambulance threaded the jam with sirens wailing.",
+"ambulatory|adj":"He was ambulatory a day after the surgery.",
+"perambulate|v":"Retired, he perambulates the square each morning.",
+"perambulation|n":"Our perambulation of the old wall took all afternoon.",
+"perambulator|n":"A vintage perambulator wheeled by, all springs and lace.",
+"preamble|n":"Skip the preamble and give us the numbers.",
+"somnambulism|n":"His somnambulism once took him to the mailbox at 3 a.m."},
+"volvo, volutus":{
+"revolve|v":"The restaurant revolves once every hour.",
+"revolution|n":"The revolution began with a bread march.",
+"revolutionary|adj/n":"The vaccine was revolutionary — one dose, lifelong.",
+"involve|v":"The recipe involves three bowls and no patience.",
+"evolve|v":"The app evolved from a weekend hack.",
+"evolution|n":"The exhibit traces the evolution of flight.",
+"evolutionary|adj":"Blushing has a debated evolutionary purpose.",
+"voluble|adj":"The voluble guide barely paused for breath.",
+"volubility|n":"Espresso doubled his natural volubility."},
+"vacillo":{
+"vacillate|v":"He vacillated between the two offers for a month.",
+"vacillation|n":"Her vacillation cost them the apartment.",
+"vacillatory|adj":"The board's vacillatory signals confused investors.",
+"ambivalent|adj":"She felt ambivalent about the promotion — more pay, less lab.",
+"ambivalence|n":"His ambivalence toward fame showed in every interview."},
+"oscillum":{
+"oscillate|v":"The fan oscillates, blessing each desk in turn.",
+"oscillation|n":"The bridge's oscillation alarmed the engineers."},
+"sequor":{
+"sequel|n":"The sequel outsold the original two to one.",
+"sequence|n":"Enter the sequence of moves exactly as written.",
+"subsequent|adj":"Subsequent tests confirmed the first result.",
+"obsequious|adj":"The obsequious waiter agreed with every complaint.",
+"obsequies|n":"State obsequies for the poet lasted three days."},
+"via":{
+"obviate|v":"Digital tickets obviate the need to queue.",
+"obviation|n":"The bypass promised obviation of downtown traffic.",
+"trivial|adj":"The bug looked trivial and took three weeks.",
+"triviality|n":"They argued over some triviality about fonts.",
+"trivia|n":"He hoards movie trivia for quiz night."},
+"levis":{
+"levity|n":"A little levity broke the tension in the war room.",
+"levitate|v":"The magician seemed to levitate above the stage.",
+"levitation|n":"The trick's levitation relies on a hidden arm.",
+"relieve|v":"Ice relieved the swelling overnight.",
+"alleviate|v":"The new lane alleviated rush-hour pressure.",
+"alleviation|n":"Debt alleviation topped the summit's agenda.",
+"alleviative|adj":"The tea has mild alleviative effects on coughs.",
+"elevate|v":"Elevate the ankle and the throbbing eases.",
+"elevator|n":"The elevator plays jazz between floors."},
+"verto":{
+"versatile|adj":"A versatile jacket goes from trail to dinner.",
+"versatility|n":"Her versatility let the small cast cover nine roles.",
+"introvert|n":"The introvert recharged alone before the reception.",
+"extrovert|n":"A born extrovert, he networked in the elevator.",
+"ambivert|n":"An ambivert, she loved the party and the leaving."},
+"alter":{
+"alter|v":"The tailor altered the suit in a day.",
+"alteration|n":"One small alteration made the plan legal.",
+"alternate|v":"The sisters alternate hosting the holidays.",
+"alternate|adj/n":"Take the alternate route past the mill.",
+"alternative|n/adj":"The alternative is waiting a full year.",
+"altercation|n":"A parking altercation ended with two tow trucks.",
+"altruism|n":"Pure altruism kept the soup kitchen open forty years.",
+"altruist|n":"The altruist donated a kidney to a stranger.",
+"altruistic|adj":"Her altruistic streak survived corporate law."},
+"ambi":{
+"ambiguous|adj":"The clause is ambiguous enough to sue over.",
+"ambiguity|n":"Poets prize the ambiguity lawyers dread.",
+"double entendre|n":"The toast was one long double entendre."},
+"somnus":{
+"insomnia|n":"Deadline insomnia kept the office lights on.",
+"insomniac|n":"The insomniac knows every 3 a.m. infomercial.",
+"insomnious|adj":"He spent an insomnious night before the verdict.",
+"somnolent|adj":"The somnolent afternoon begged for a hammock.",
+"somnolence|n":"Post-lunch somnolence hit the meeting hard.",
+"somnific|adj":"The professor's somnific voice emptied the back rows.",
+"somniferous|adj":"Warm milk is mildly somniferous, they say.",
+"somniloquent|adj":"Her somniloquent muttering narrated her dreams.",
+"somniloquence|n":"His somniloquence revealed the surprise party.",
+"somniloquist|n":"The somniloquist recited grocery lists in his sleep.",
+"somnambulism|n":"Somnambulism runs in the family, all night walkers.",
+"somnambulist|n":"They found the somnambulist asleep by the fridge.",
+"somnambulistic|adj":"She moved through Monday in a somnambulistic daze."},
+"sopor":{
+"soporific|adj/n":"The lecture was so soporific the aide brought coffee twice."},
+"magnus":{
+"magnate|n":"The shipping magnate bought the struggling airline outright.",
+"magnum|n":"They opened a magnum of champagne for the launch.",
+"magnum opus|n":"The nine-hour documentary is his magnum opus.",
+"magnify|v":"The lens can magnify a snowflake to poster size.",
+"magnificent|adj":"The eagle made one magnificent pass over the valley.",
+"magnitude|n":"They underestimated the magnitude of the cleanup."},
+"omni":{
+"omniscient|adj":"The novel's omniscient narrator hears every thought.",
+"omniscience|n":"Parents lose their aura of omniscience by middle school.",
+"omnipresent|adj":"That song was omnipresent all summer.",
+"omnipresence|n":"The brand achieved omnipresence — airports, arenas, elevators.",
+"omnipotent|adj":"No regulator is omnipotent across borders.",
+"omnipotence|n":"The myth warns against dreams of omnipotence.",
+"omnibus|n":"Congress passed an omnibus bill covering everything at once."},
+"potens, potentis":{
+"potent|adj":"The espresso here is dangerously potent.",
+"potentate|n":"The potentate arrived with forty vehicles and no agenda.",
+"potential|adj/n":"The scout saw potential in her left foot.",
+"impotent|adj":"Sanctions alone proved impotent against the smuggling."},
+"ubique":{
+"ubiquitous|adj":"QR codes became ubiquitous almost overnight.",
+"ubiquity|n":"The ubiquity of cameras changed street crime."},
+"summus":{
+"sum|n":"The sum of small savings funded the trip.",
+"summit|n":"They reached the summit just before the clouds closed.",
+"consummate|v":"The firms consummated the merger at midnight.",
+"consummate|adj":"She is a consummate professional — early, prepared, calm.",
+"consummation|n":"The treaty was the consummation of ten years' talks."},
+"chronos":{
+"chronic|adj":"Chronic back pain ended his lifting career.",
+"chronicity|n":"The clinic tracks the chronicity of each case.",
+"anachronism|n":"The knight's wristwatch is the film's famous anachronism.",
+"anachronistic|adj":"Fax forms feel anachronistic at a tech firm.",
+"anachronous|adj":"The novel's anachronous slang bothered historians.",
+"chronology|n":"Detectives rebuilt the night's chronology from receipts.",
+"chronological|adj":"Arrange the letters in chronological order.",
+"chronologist|n":"The chronologist dated the shipwreck by its coins.",
+"chronometer|n":"A marine chronometer finally solved longitude.",
+"chronometry|n":"Olympic chronometry now splits thousandths.",
+"chronometric|adj":"The lab's chronometric precision is absurd and necessary.",
+"synchronise|v":"Synchronise your watches before the drop.",
+"synchronisation|n":"The drones' synchronisation drew gasps.",
+"synchronous|adj":"The satellites keep synchronous orbits over the equator."},
+"vetus":{
+"veteran|n":"A thirty-year veteran trained the new recruits.",
+"inveterate|adj":"An inveterate tinkerer, he voids every warranty.",
+"inveteracy|n":"The inveteracy of the feud outlived its cause."},
+"nox, noctis":{
+"nocturnal|adj":"Owls are nocturnal hunters with silent wings.",
+"nocturne|n":"She practiced the Chopin nocturne until midnight.",
+"equinox|n":"Day and night balance at the equinox.",
+"equinoctial|adj":"Equinoctial storms lash the coast each spring."},
+"aequus":{
+"equator|n":"The ship crossed the equator to great ceremony.",
+"equity|n":"The ruling restored some equity to the process.",
+"equitable|adj":"They reached an equitable split of the estate.",
+"equality|n":"The charter promises equality before the law.",
+"equable|adj":"Her equable temper survived even tax season.",
+"equability|n":"The island's equability draws retirees — 22 degrees forever.",
+"equivocate|v":"Stop equivocating and give a straight answer.",
+"equivocation|n":"His answer was one long equivocation.",
+"equivocal|adj":"The test results were equivocal — neither yes nor no.",
+"unequivocal|adj":"The board's answer was an unequivocal no.",
+"iniquity|n":"The prophet thundered against the city's iniquity.",
+"iniquitous|adj":"The contract's iniquitous terms trapped tenants for years.",
+"inequity|n":"The audit exposed pay inequity across branches.",
+"inequitable|adj":"The old funding formula was plainly inequitable."},
+"par":{
+"par|n":"He finished the round two strokes under par.",
+"peer|n":"The paper survived review by every peer in the field.",
+"pair|n":"A pair of herons nests by the reservoir.",
+"parity|n":"The union won pay parity with the city force.",
+"disparity|n":"The disparity between branches was stark.",
+"disparate|adj":"The festival unites disparate genres on one stage.",
+"disparage|v":"Never disparage a rival's work to win a client.",
+"disparagement|n":"The ad bordered on outright disparagement.",
+"compare|v":"Compare the two quotes line by line.",
+"comparable|adj":"No comparable apartment rents for less.",
+"comparative|adj":"She teaches comparative literature in three languages."},
+"latus, lateris / libra":{
+"equilateral|adj":"Fold the paper into an equilateral triangle.",
+"equilibrium|n":"The market found a new equilibrium by spring.",
+"equilibrist|n":"The equilibrist crossed the wire without a pole."},
+"congruus":{
+"incongruous|adj":"A tuxedo looked incongruous at the beach bonfire.",
+"incongruity|n":"The comedy mines the incongruity of a polite heist."},
+"opulentus / fluo":{
+"opulent|adj":"The lobby was opulent — marble, orchids, silence.",
+"opulence|n":"The palace's opulence funded three revolutions of resentment.",
+"affluent|adj":"The affluent suburb voted for the new tax anyway.",
+"affluence|n":"Sudden affluence changed his friends more than him."},
+"penuria":{
+"penury|n":"The composer died in penury, famous everywhere.",
+"penurious|adj":"The penurious landlord painted over the mold.",
+"destitute|adj":"The flood left hundreds destitute overnight.",
+"destitution|n":"Charity kept the family one step from destitution.",
+"parsimonious|adj":"The parsimonious CFO questioned every paperclip.",
+"parsimony|n":"Scientific parsimony favors the simplest explanation.",
+"indigent|adj":"The clinic treats indigent patients free.",
+"indigence|n":"He wrote his best songs in cheerful indigence."},
+"pecus":{
+"impecunious|adj":"An impecunious student, she audited concerts from the hall.",
+"pecuniary|adj":"He had no pecuniary interest in the verdict."},
+"facio, factus (fy-, fic-)":{
+"fact|n":"Check every fact before the presses roll.",
+"factory|n":"The factory retooled for electric motors.",
+"fiction|n":"Her fiction outsells her journalism ten to one.",
+"manufacture|n/v":"They manufacture the sensors two towns over.",
+"artificial|adj":"The lake is artificial but the fish don't mind."},
+"opus, opero":{
+"opera|n":"The opera's final aria emptied every tissue box.",
+"operate|v":"Surgeons operated for nine hours and won.",
+"operator|n":"The crane operator threads needles at forty meters."},
+"dono":{
+"donate|v":"Donate blood; the storm drained the bank.",
+"donor|n":"An anonymous donor matched every gift.",
+"donation|n":"Her donation named the children's reading room.",
+"condone|v":"The league cannot condone the late hit.",
+"condonation|n":"Silence read as condonation of the policy."},
+"volo":{
+"voluntary|adj":"Attendance is voluntary; consequences are not.",
+"involuntary|adj":"An involuntary shudder answered the door's creak.",
+"volunteer|n/v":"Volunteers rebuilt the trail in one weekend.",
+"volition|n":"She left of her own volition, letter unsigned."},
+"militis":{
+"militate|v":"The evidence militates against a quick verdict.",
+"militant|n/adj":"Militant strikers blocked both gates.",
+"militancy|n":"Wage cuts fed the union's militancy."},
+"similis, simulo":{
+"simulate|v":"The rig can simulate a full hurricane at sea.",
+"simulation|n":"Pilots log storms first in simulation.",
+"dissimulate|v":"He dissimulated boredom while memorizing every word.",
+"dissimulation|n":"Court life ran on graceful dissimulation.",
+"dissimulator|n":"The spy was a flawless dissimulator to the end.",
+"dissemble|v":"Don't dissemble — the committee has the emails.",
+"dissemblance|n":"Her calm was pure dissemblance over panic."},
+"scintilla":{
+"scintillate|v":"The harbor scintillated under the fireworks.",
+"scintillation|n":"Astronomers correct for atmospheric scintillation.",
+"scintilla|n":"There is not a scintilla of evidence for the claim."},
+"punctus / pungo":{
+"punctuate|v":"Sirens punctuated the long summer night.",
+"punctual|adj":"The trains are so punctual you can set bread by them.",
+"punctuality|n":"Her punctuality shamed the whole department.",
+"punctilious|adj":"The butler was punctilious about fork order.",
+"punctiliousness|n":"His punctiliousness extended to alphabetized spices.",
+"puncture|n":"A slow puncture stranded them past the vineyards.",
+"acupuncture|n":"She tried acupuncture for the migraines.",
+"pungent|adj":"Pungent smoke of chilies filled the market.",
+"pungency|n":"Aged cheddar earns its pungency."},
+};
+function sentOf(d,w){return (SENT[d.r]||{})[w[0]+"|"+w[1]]||""}
+
+// ---------- state ----------
+let q="", posSet=new Set(), langSet=new Set(), theme="", hideDefs=false, starOnly=false;
+function langMatch(d){
+  if(!langSet.size)return true;
+  return [...langSet].some(x=>x==="other"?!/Latin|Greek|French/.test(d.l):d.l.includes(x));
+}
+let stars=new Set();
+try{stars=new Set(JSON.parse(localStorage.getItem("etym-stars")||"[]"))}catch(e){}
+function saveStars(){try{localStorage.setItem("etym-stars",JSON.stringify([...stars]))}catch(e){}}
+
+const THEMES=[...new Set(DATA.map(d=>d.t))];
+const themeSel=document.getElementById("theme");
+THEMES.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;themeSel.appendChild(o)});
+const TOTAL=DATA.reduce((s,d)=>s+d.w.length,0);
+
+function posClass(p){p=p.split("/")[0];return p==="n"?"n":p==="v"?"v":p==="adv"?"adv":"adj"}
+function matches(d,w){
+  if(posSet.size){
+    const parts=w[1].split("/");
+    if(![...posSet].some(p=>parts.includes(p)))return false;
+  }
+  if(starOnly&&!stars.has(w[0]+"|"+d.r))return false;
+  if(!q)return true;
+  const hay=(w[0]+" "+w[2]+" "+(w[3]||"")+" "+d.r+" "+d.m+" "+sentOf(d,w)).toLowerCase();
+  return hay.includes(q);
+}
+function hl(text){
+  if(!q)return text;
+  const i=text.toLowerCase().indexOf(q);
+  if(i<0)return text;
+  return text.slice(0,i)+'<span class="hl">'+text.slice(i,i+q.length)+"</span>"+text.slice(i+q.length);
+}
+// ---------- browse render ----------
+const ICONS={"Seeing":"👁️","Knowing & Believing":"💡","Speaking & Silence":"🗣️","Words & Writing":"✍️",
+"Feelings & Mind":"💭","Medicine & Doctors":"🩺","Body":"🦴","People & Character":"👥","Family & Marriage":"👪",
+"Love, Hate & Flattery":"💘","Death & Killing":"🥀","Mania & Phobia":"🌀","Life & Age":"🌱","Animals":"🐾",
+"Science & Cosmos":"🌌","Appetite & Desire":"🍷","Motion & Change":"🔄","Sleep":"🌙","Size & Power":"👑",
+"Time":"⏳","Equality & Balance":"⚖️","Wealth & Poverty":"💰","Good & Bad":"😇","Doing & Making":"🛠️"};
+function langClass(l){return l.includes("Latin")?"lang-latin":l.includes("Greek")?"lang-greek":l.includes("French")?"lang-french":"lang-other"}
+const browse=document.getElementById("browse");
+function render(){
+  let html="",roots=0,words=0;
+  const useThemes=theme?[theme]:THEMES;
+  for(const t of useThemes){
+    let cards="",tw=0;
+    for(const d of DATA.filter(x=>x.t===t)){
+      if(!langMatch(d))continue;
+      const ws=d.w.filter(w=>matches(d,w));
+      if(!ws.length)continue;
+      roots++;words+=ws.length;tw+=ws.length;
+      const rows=ws.map(w=>{
+        const key=w[0]+"|"+d.r;
+        const s=sentOf(d,w);
+        return `<div class="wrow" data-key="${key}">
+          <span class="w ${posClass(w[1])}">${hl(w[0])}</span>
+          <span class="def"><b style="font-size:11px;opacity:.6">${w[1]}</b> ${hl(w[2])}${w[3]?` <span class="form">· ${w[3]}</span>`:""}${s?`<span class="ex">“${hl(s)}”<span class="spk2" data-say="${s}" title="Hear the sentence">▶ play</span></span>`:""}</span>
+          <span class="spk" data-say="${w[0]}" title="Pronounce word">🔊</span>
+          <span class="star ${stars.has(key)?"on":""}" data-star="${key}">★</span></div>`;
+      }).join("");
+      cards+=`<div class="card ${langClass(d.l)}"><h3>${hl(d.r)}<span class="lang">${d.l}</span></h3><div class="mean">${hl(d.m)}</div>${rows}</div>`;
+    }
+    if(cards)html+=`<div class="theme-h"><span class="ico">${ICONS[t]||"📚"}</span><span>${t}</span><span class="cnt">${tw} words</span></div><div class="grid">${cards}</div>`;
+  }
+  browse.innerHTML=html||'<p style="color:var(--sub);text-align:center;margin-top:40px">No matches — try clearing filters.</p>';
+  browse.className=hideDefs?"hidden-def":"";
+  document.getElementById("stats").textContent=`${roots} roots · ${words} of ${TOTAL} words`;
+}
+// ---------- pronunciation (browser TTS, works offline) ----------
+let VOICE=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  VOICE=vs.find(v=>v.lang==="en-US"&&/natural|neural|online|premium/i.test(v.name))
+      ||vs.find(v=>v.lang==="en-US")
+      ||vs.find(v=>v.lang&&v.lang.startsWith("en"))||null;
+}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t,rate){
+  if(!("speechSynthesis" in window)){alert("This browser has no speech engine.");return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  if(VOICE)u.voice=VOICE;
+  u.lang=(VOICE&&VOICE.lang)||"en-US";
+  u.rate=rate||0.85;
+  speechSynthesis.speak(u);
+}
+browse.addEventListener("click",e=>{
+  const sp2=e.target.closest(".spk2");
+  if(sp2){speak(sp2.dataset.say,0.95);return}
+  const sp=e.target.closest(".spk");
+  if(sp){speak(sp.dataset.say);return}
+  const s=e.target.closest(".star");
+  if(s){const k=s.dataset.star;stars.has(k)?stars.delete(k):stars.add(k);saveStars();s.classList.toggle("on");return}
+  const r=e.target.closest(".wrow");
+  if(r&&hideDefs)r.classList.toggle("revealed");
+});
+// ---------- controls ----------
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+document.querySelectorAll(".chip.pos").forEach(c=>c.addEventListener("click",()=>{
+  const p=c.dataset.pos;
+  posSet.has(p)?posSet.delete(p):posSet.add(p);
+  c.classList.toggle("on");render();
+}));
+document.querySelectorAll(".chip.lng").forEach(c=>c.addEventListener("click",()=>{
+  const l=c.dataset.lang;
+  langSet.has(l)?langSet.delete(l):langSet.add(l);
+  c.classList.toggle("on");render();
+}));
+themeSel.addEventListener("change",()=>{theme=themeSel.value;render()});
+document.getElementById("hideDefs").addEventListener("click",e=>{hideDefs=!hideDefs;e.target.classList.toggle("on");render()});
+document.getElementById("starOnly").addEventListener("click",e=>{starOnly=!starOnly;e.target.classList.toggle("on");render()});
+// ---------- dark mode ----------
+let mode="light";
+try{mode=localStorage.getItem("etym-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}
+function applyMode(){
+  document.documentElement.dataset.mode=mode;
+  document.getElementById("modeBtn").textContent=mode==="dark"?"☀️ Light":"🌙 Dark";
+}
+applyMode();
+document.getElementById("modeBtn").addEventListener("click",()=>{
+  mode=mode==="dark"?"light":"dark";
+  try{localStorage.setItem("etym-mode",mode)}catch(e){}
+  applyMode();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&document.activeElement.id!=="q"){e.preventDefault();document.getElementById("q").focus()}
+});
+// ---------- quiz ----------
+const quizEl=document.getElementById("quiz");
+let pool=[],qi=0,revealed=false;
+function buildPool(){
+  pool=[];
+  for(const d of DATA){if(theme&&d.t!==theme)continue;
+    if(!langMatch(d))continue;
+    for(const w of d.w){if(matches(d,w))pool.push({d,w})}}
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  qi=0;
+}
+function showQ(){
+  if(!pool.length){document.getElementById("qWord").textContent="No words in filter";document.getElementById("qMeta").innerHTML="";return}
+  const {d,w}=pool[qi%pool.length];revealed=false;
+  document.getElementById("qWord").textContent=w[0];
+  const qm=document.getElementById("qMeta");
+  qm.classList.remove("shown");
+  qm.innerHTML='<span style="opacity:.35">· · ·</span>';
+  document.getElementById("qBar").style.width=(((qi%pool.length)+1)/pool.length*100)+"%";
+  document.getElementById("qStar").textContent=stars.has(w[0]+"|"+d.r)?"★ Starred":"★ Mark tricky";
+  document.getElementById("qProg").textContent=`Card ${ (qi%pool.length)+1 } of ${pool.length} · ${stars.size} starred overall · Space = reveal, N = next, P = pronounce`;
+  if(document.getElementById("qAuto").checked)speak(w[0]);
+}
+function reveal(){
+  if(!pool.length)return;
+  const {d,w}=pool[qi%pool.length];revealed=true;
+  const qm=document.getElementById("qMeta");
+  const s=sentOf(d,w);
+  qm.innerHTML=
+   `<div><b>${w[1]}</b> — ${w[2]}</div>
+    <div style="margin-top:8px">from <span class="root">${d.r}</span> (${d.l}) = <i>${d.m}</i>${w[3]?` · ${w[3]}`:""}</div>
+    ${s?`<div class="qex">“${s}”</div>`:""}`;
+  qm.classList.add("shown");
+}
+document.getElementById("quizBtn").addEventListener("click",()=>{
+  buildPool();
+  browse.style.display="none";quizEl.style.display="block";showQ();
+});
+document.getElementById("qReveal").addEventListener("click",reveal);
+document.getElementById("qSay").addEventListener("click",()=>{if(pool.length)speak(pool[qi%pool.length].w[0])});
+document.getElementById("qSayEx").addEventListener("click",()=>{
+  if(!pool.length)return;
+  const {d,w}=pool[qi%pool.length];
+  const s=sentOf(d,w);
+  if(s)speak(s,0.95);else speak(w[0]);
+});
+document.getElementById("qNext").addEventListener("click",()=>{qi++;showQ()});
+document.getElementById("qExit").addEventListener("click",()=>{quizEl.style.display="none";browse.style.display="";render()});
+document.getElementById("qStar").addEventListener("click",()=>{
+  if(!pool.length)return;
+  const {d,w}=pool[qi%pool.length];const k=w[0]+"|"+d.r;
+  stars.has(k)?stars.delete(k):stars.add(k);saveStars();
+  document.getElementById("qStar").textContent=stars.has(k)?"★ Starred":"★ Mark tricky";
+});
+document.addEventListener("keydown",e=>{
+  if(quizEl.style.display!=="block")return;
+  if(e.code==="Space"){e.preventDefault();revealed?(qi++,showQ()):reveal()}
+  if(e.key==="n"||e.key==="N"){qi++;showQ()}
+  if((e.key==="p"||e.key==="P")&&pool.length)speak(pool[qi%pool.length].w[0]);
+  if((e.key==="s"||e.key==="S")&&pool.length){const {d,w}=pool[qi%pool.length];const s=sentOf(d,w);if(s)speak(s,0.95)}
+});
+// ---------- footer ----------
+document.getElementById("foot").innerHTML=`
+<div class="panel">
+<div class="legend">Color code (from your maps):
+ <span class="w n">noun</span><span class="w v">verb</span><span class="w adj">adjective</span><span class="w adv">adverb</span>
+ &nbsp;·&nbsp; Card edge = origin: <span style="color:var(--latin);font-weight:600">Latin</span>, <span style="color:var(--greek);font-weight:600">Greek</span>, <span style="color:var(--french);font-weight:600">French</span>, <span style="color:var(--other);font-weight:600">other</span></div>
+<p><b>How to review:</b> use <i>Hide meanings</i> and click a row to self-test · press <kbd>/</kbd> to search ·
+star tricky words and filter to <i>★ Starred only</i> · <i>Quiz me</i> respects your current filters (theme, part of speech, starred). Stars are saved in this browser.</p>
+<p><b>Pronunciation:</b> click 🔊 to hear a word, or ▶ to hear its example sentence (in quiz mode: <kbd>P</kbd> = word, <kbd>S</kbd> = sentence). Audio uses your computer's built-in speech voices, so it works offline. On Windows, installing extra "natural" voices in Settings → Time &amp; Language → Speech improves quality.</p>
+<p><b>Typos corrected from the maps:</b> innoculate→inoculate, acupunture→acupuncture, adualte→adulate, bandinage→badinage,
+themometer→thermometer, empahise→empathise, exdontist→exodontist, dictatirial→dictatorial, imbide→imbibe, phiter→philter, pruritis→pruritus, ecccentric→eccentric.
+Root spellings normalized: titilare→titillare, pareo→pario (bring forth).</p>
+<p>Source: Dennis's etymology mind maps (14 screenshots), organized ${new Date().getFullYear()}. ${TOTAL} words · ${DATA.length} root groups.</p>
+</div>`;
+// init
+render();
+</script>
+</body>
+</html>
